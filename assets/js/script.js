@@ -336,3 +336,64 @@
     }, true);
   }
 })();
+
+/* ==========================================================================
+   Quick lead forms (homepage free-audit form): short validation + Web3Forms
+   ========================================================================== */
+(function () {
+  'use strict';
+  var forms = document.querySelectorAll('form[data-quick-form]');
+  Array.prototype.forEach.call(forms, function (form) {
+    var fields = form.querySelectorAll('[required]');
+    var status = form.querySelector('.status');
+    var btn = form.querySelector('button[type="submit"]');
+    var sending = false;
+
+    function setError(field, msg) {
+      var wrap = field.closest('.field');
+      var err = form.querySelector('.error[data-for="' + field.id + '"]');
+      if (wrap) wrap.classList.toggle('invalid', !!msg);
+      if (err) err.textContent = msg;
+      field.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) { err.id = field.id + '-err'; field.setAttribute('aria-describedby', err.id); }
+    }
+    function check(field) {
+      var v = (field.value || '').trim();
+      var msg = '';
+      if (!v) msg = 'This field is required.';
+      else if (field.type === 'tel' && v.replace(/\D/g, '').length < 10) msg = 'Enter a valid 10-digit number.';
+      setError(field, msg);
+      return !msg;
+    }
+    Array.prototype.forEach.call(fields, function (f) {
+      f.addEventListener('blur', function () { if (f.value) check(f); });
+      f.addEventListener('input', function () { if (f.closest('.field.invalid')) check(f); });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var first = null;
+      Array.prototype.forEach.call(fields, function (f) { if (!check(f) && !first) first = f; });
+      if (first) { first.focus(); return; }
+      sending = true;
+      var label = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      if (status) { status.className = 'status'; status.textContent = 'Sending your request...'; }
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (d) {
+          if (d && d.success) {
+            form.reset();
+            if (status) { status.className = 'status ok'; status.textContent = 'Thank you! We have your request and will send your audit on WhatsApp.'; }
+          } else if (status) {
+            status.className = 'status err'; status.textContent = 'Sorry, that did not go through. Please try again or message us on WhatsApp.';
+          }
+        })
+        .catch(function () {
+          if (status) { status.className = 'status err'; status.textContent = 'We could not send your request. Please check your connection or message us on WhatsApp.'; }
+        })
+        .then(function () { sending = false; if (btn) { btn.disabled = false; btn.innerHTML = label; } });
+    });
+  });
+})();
