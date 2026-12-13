@@ -22,7 +22,7 @@ from the repo root to rebuild the site, sitemap and llms.txt.
 - `title`: plain statement, no colon, no question mark, under 70 characters.
 - `seo_title`: the search phrase people type, under 60 characters.
 - `desc`: 140 to 158 characters, says what the reader gets.
-- `date` and `updated`: today, `YYYY-MM-DD`. `read`: "N min read" (about 220 words a minute).
+- `date` and `updated`: today, `YYYY-MM-DD`. `time`: publish time in IST, `HH:MM` (newest posts are listed first). `read`: "N min read" (about 220 words a minute).
 - `tag`: one of SEO, Analytics, Websites, Google Ads, Apps, Shopify, Search Console.
 - `answer`: 40 to 60 words that answer the problem directly (shown at the top, quoted by Google and AI tools).
 - `howto`: optional list of `{name, text}` steps when the post is a procedure.

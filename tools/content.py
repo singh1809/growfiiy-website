@@ -262,4 +262,4 @@ HOME_FAQS = [
 import json as _json, glob as _glob, os as _os
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 POSTS = sorted((_json.load(open(f)) for f in _glob.glob(_os.path.join(_ROOT, 'content', 'posts', '*.json'))),
-               key=lambda p: (p['date'], p['slug']), reverse=True)
+               key=lambda p: (p['date'], p.get('time', '00:00'), p['slug']), reverse=True)
