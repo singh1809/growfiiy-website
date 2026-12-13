@@ -160,6 +160,23 @@
     });
   });
 
+  /* Hero animation: pause button, and pause while off screen */
+  Array.prototype.forEach.call(document.querySelectorAll('.stage-wrap'), function (wrap) {
+    var hero = wrap.closest('section') || wrap;
+    var btn = wrap.querySelector('.stage-pause');
+    if (btn) btn.addEventListener('click', function () {
+      var paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      hero.classList.toggle('motion-paused', paused);
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { hero.classList.toggle('motion-off', !en.isIntersecting); });
+      }).observe(wrap);
+    }
+  });
+
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 })();
