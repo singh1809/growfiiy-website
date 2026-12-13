@@ -109,6 +109,7 @@
       if (!v) msg = 'Please fill this in.';
       else if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Enter a valid email address.';
       else if (field.type === 'tel' && v.replace(/\D/g, '').length < 10) msg = 'Enter a number with at least 10 digits.';
+      else if (field.name === 'website' && field.required && !/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(v)) msg = 'Enter your website address, like yourbrand.in';
       setError(field, msg);
       return !msg;
     }
@@ -133,7 +134,12 @@
       var subj = form.querySelector('[name="subject"]');
       var svc = form.querySelector('[name="service"]');
       var nm = form.querySelector('[name="name"]');
-      if (subj) subj.value = 'New enquiry: ' + (svc && svc.value ? svc.value : 'General') + ' from ' + (nm ? nm.value.trim() : 'website visitor');
+      var isAudit = form.hasAttribute('data-audit-form');
+      var siteF = form.querySelector('[name="website"]'), pg = form.querySelector('[name="page"]');
+      if (pg) pg.value = location.pathname;
+      if (subj) subj.value = isAudit
+        ? 'Free audit request: ' + (siteF ? siteF.value.trim() : '') + ' (' + (svc && svc.value ? svc.value : 'General') + ')'
+        : 'New enquiry: ' + (svc && svc.value ? svc.value : 'General') + ' from ' + (nm ? nm.value.trim() : 'website visitor');
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = 'Sending...';
       status.className = 'status'; status.textContent = '';
@@ -141,10 +147,13 @@
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {
           if (d && d.success) {
-            track('generate_lead', { form_id: formId, service: svc && svc.value ? svc.value : 'General', lead_source: 'website_form' });
+            track('generate_lead', { form_id: formId, service: svc && svc.value ? svc.value : 'General', lead_source: isAudit ? 'hero_audit' : 'website_form' });
             form.reset();
+            form.dispatchEvent(new Event('lead:sent'));
             status.className = 'status ok';
-            status.textContent = 'Thank you. Your message reached us and we will get back to you soon.';
+            status.textContent = isAudit
+              ? 'Thank you. Your request reached us. We will send your audit to your WhatsApp number.'
+              : 'Thank you. Your message reached us and we will get back to you soon.';
           } else {
             track('form_submit_error', { form_id: formId, error_type: 'service_rejected' });
             status.className = 'status err';
@@ -175,6 +184,58 @@
         entries.forEach(function (en) { hero.classList.toggle('motion-off', !en.isIntersecting); });
       }).observe(wrap);
     }
+  });
+
+  /* Free audit card: a demo types "yourbrand.in" until the visitor types their own site */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-audit]'), function (card) {
+    var out = card.querySelector('[data-audit-url]');
+    var rows = card.querySelectorAll('.audit-list li');
+    var site = card.querySelector('input[name="website"]');
+    var phone = card.querySelector('input[name="phone"]');
+    var hero = card.closest('section') || card;
+    var demo = 'yourbrand.in', live = false, step = 0;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function light(n) { for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('on', i < n); }
+    function clean(v) {
+      return v.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[\/?#\s]/)[0].slice(0, 40);
+    }
+    function valid(d) { return /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(d); }
+    function update() {
+      var d = clean(site.value);
+      live = d.length > 0;
+      card.classList.toggle('live', live);
+      if (!live) { out.textContent = ''; light(0); step = 0; return; }
+      out.textContent = d;
+      light(valid(d) ? rows.length : Math.min(rows.length - 1, Math.ceil(d.length / 3)));
+      card.classList.toggle('ready', valid(d) && phone.value.replace(/\D/g, '').length >= 10);
+    }
+    site.addEventListener('input', update);
+    phone.addEventListener('input', update);
+    card.querySelector('form').addEventListener('lead:sent', function () { update(); card.classList.remove('ready'); });
+
+    if (reduce) { out.textContent = demo; light(rows.length); return; }
+    /* demo loop: type 12 letters, light 5 rows, hold, clear, repeat */
+    var T = demo.length, L = rows.length;
+    (function tick() {
+      var wait = 130;
+      var stopped = hero.classList.contains('motion-paused') || hero.classList.contains('motion-off') || document.hidden;
+      if (!live && !stopped) {
+        if (step <= T) { out.textContent = demo.slice(0, step); light(0); }
+        else if (step <= T + L) { light(step - T); wait = 420; }
+        else if (step === T + L + 1) { wait = 2200; }
+        step = step > T + L + 1 ? 0 : step + 1;
+      } else if (stopped) { wait = 500; }
+      setTimeout(tick, wait);
+    })();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-audit-jump]'), function (a) {
+    a.addEventListener('click', function (e) {
+      var f = document.getElementById('audit-site');
+      if (!f) return;
+      e.preventDefault();
+      document.getElementById('free-audit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { f.focus({ preventScroll: true }); }, 350);
+    });
   });
 
   var y = document.querySelector('[data-year]');

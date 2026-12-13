@@ -243,83 +243,60 @@ def enquire_section(selected='', title='Tell us about your project', sub=None, s
   {lead_form('f-'+(selected or 'main'), 'Send an enquiry', 'All fields are needed except website and project details.', selected, h='h3')}
 </div></section>'''
 
-# ---------------------------------------------------------------- visuals
-def win(urltext, inner, cls=''):
-    return f'<div class="win {cls}"><div class="win-bar"><i></i><i></i><i></i><span class="url">{stroke("lock")}{urltext}</span></div>{inner}</div>'
-
-SITE_MOCK = '''<div class="site-mock"><div class="sm-nav"><span class="sm-logo"></span><span></span><span></span><span></span><b></b></div>
-<div class="sm-h" style="width:78%"></div><div class="sm-h" style="width:52%"></div><div class="sm-p" style="width:70%;margin-top:14px"></div><div class="sm-p" style="width:58%"></div>
-<div class="sm-cta"><span></span><span></span></div><div class="sm-cards"><div></div><div></div><div></div></div></div>'''
-
-def f_gsc(cls='f-gsc'):
-    return f'''<div class="float {cls}" aria-hidden="true"><div class="fh">{real('gsc',label=False)}Search Console</div><ul>
-<li>{CHECK}Domain property verified</li><li>{CHECK}Sitemap submitted: Success</li><li>{CHECK}Core Web Vitals: Good URLs</li></ul></div>'''
-
-def f_gtm(cls='f-gtm'):
-    return f'''<div class="float {cls}" aria-hidden="true"><div class="fh">{real('gtm',label=False)}Tag Manager <span class="pulse-dot" style="margin-left:auto"></span></div>
-<div class="tagrow"><span>GA4 &middot; generate_lead</span><span class="ok">Fired</span></div>
-<div class="tagrow"><span>Ads &middot; conversion</span><span class="ok">Fired</span></div>
-<div class="tagrow"><span>whatsapp_click</span><span class="ok">Fired</span></div></div>'''
-
-def f_serp(cls='f-serp', title='Website Development Company | Your Brand'):
-    return f'''<div class="float {cls}" aria-hidden="true"><div class="serp"><div class="s-url"><i></i>yourbrand.in &rsaquo; services</div>
-<div class="s-title">{title}</div><div class="s-desc">Fast, mobile-first websites with on-page SEO and tracking built in. Get a free audit today.</div>
-<div class="s-faq"><span>How long does a website take to build?</span><span>Will my site be SEO-friendly?</span></div></div></div>'''
-
-CHART = '<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C30 74 45 70 70 62 S115 60 140 48 185 40 210 34 260 20 300 14 V100 H0Z" fill="rgba(255,200,0,.22)"/><path d="M0 80 C30 74 45 70 70 62 S115 60 140 48 185 40 210 34 260 20 300 14" fill="none" stroke="#C99A00" stroke-width="2"/></svg>'
-
-def visual(kind):
-    if kind == 'browser':
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("yourbrand.in", SITE_MOCK.replace('<div class="sm-cta"><span></span>', '<div class="sm-cta"><span></span>' + CURSOR))}{f_gsc()}</div>'
-    if kind == 'landing':
-        inner = '''<div class="site-mock" style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center"><div><div class="sm-h" style="width:90%"></div><div class="sm-h" style="width:64%"></div><div class="sm-p" style="width:88%;margin-top:14px"></div><div class="sm-p" style="width:70%"></div><div class="sm-p" style="width:76%"></div></div>
-<div style="border:1px solid #E4E7EB;border-radius:10px;padding:12px;display:grid;gap:8px"><div class="sm-p" style="width:50%;background:#101418"></div><div style="height:26px;border:1px solid #D5D9DF;border-radius:6px"></div><div style="height:26px;border:1px solid #D5D9DF;border-radius:6px"></div><div style="height:28px;border-radius:999px;background:#FFC800"></div></div></div>'''
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("offer.yourbrand.in", inner)}{f_gtm("f-gsc")}</div>'
-    if kind == 'serp':
-        res = lambda t, you=False: f'<div style="padding:14px 16px;border-top:1px solid #E4E7EB;{"background:#FFF6DA;" if you else ""}"><div class="serp"><div class="s-url"><i style="{"" if you else "background:#D5D9DF"}"></i>{"yourbrand.in" if you else "competitor.com"}</div><div class="s-title">{t}</div><div class="s-desc">{"Clear answers, schema markup and fast pages." if you else "Snippet text from another result."}</div></div></div>'
-        inner = '<div style="padding:12px 16px;display:flex;gap:10px;align-items:center"><span style="flex:1;height:34px;border:1px solid #D5D9DF;border-radius:999px;display:flex;align-items:center;padding:0 14px;font-size:.8rem;color:#3D4551">seo services near me</span></div>' + res('SEO Services for Growing Businesses | Your Brand', True) + res('SEO Agency - Competitor') + res('Search Marketing Services')
-        ai = f'<div class="float" style="left:-4%;bottom:-8%;width:58%" aria-hidden="true"><div class="fh">{line("chat")} AI answer</div><p style="margin:0;font-size:.78rem">Local SEO combines Google Business Profile, consistent business details and location pages&hellip;</p><p style="margin:8px 0 0;font-family:var(--mono);font-size:.7rem;color:var(--muted)">Source: yourbrand.in</p></div>'
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("google.com/search", inner)}{ai}</div>'
-    if kind in ('dash','ga4'):
-        labels = ('Orders','Customers','Tickets') if kind == 'dash' else ('Users','Key events','Engaged sessions')
-        rows = ('<div><span>New booking #1042</span><span>Confirmed</span></div><div><span>Invoice sent</span><span>Paid</span></div><div><span>User role updated</span><span>Saved</span></div>' if kind == 'dash'
-                else '<div><span>generate_lead</span><span>Key event</span></div><div><span>whatsapp_click</span><span>Key event</span></div><div><span>purchase</span><span>Key event</span></div>')
-        kp = ''.join(f'<div class="kpi"><small>{l}</small><b></b></div>' for l in labels)
-        inner = f'<div class="dash"><div class="dash-side"><span class="on"></span><span></span><span></span><span></span><span></span></div><div class="dash-main"><div class="kpis">{kp}</div><div class="chart">{CHART}</div><div class="rows">{rows}</div></div></div>'
-        u = 'app.yourbrand.in/dashboard' if kind == 'dash' else 'analytics.google.com'
-        extra = '' if kind == 'dash' else f_gtm('f-serp')
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win(u, inner)}{extra}</div>'
-    if kind == 'phone':
-        ph = '<div class="phone"><div class="phone-screen"><div class="ps-row"><b></b><i></i></div><div class="ps-card"><span></span><span></span></div><div class="ps-list"><div><i></i><span></span></div><div><i></i><span></span></div><div><i></i><span></span></div></div><div class="ps-tab"><i></i><i></i><i></i><i></i></div></div></div>'
-        badges = f'<div class="float" style="right:0;top:12%;width:190px" aria-hidden="true"><div class="fh">{real("android",label=False)}{real("apple",label=False)} One codebase</div><ul><li>{CHECK}Android build</li><li>{CHECK}iOS build</li><li>{CHECK}Admin panel</li></ul></div>'
-        return f'<div class="stage stage-enter" aria-hidden="true" style="display:flex;justify-content:center;align-items:center;min-height:480px">{ph}{badges}</div>'
-    if kind == 'store':
-        cards = ''.join('<div style="border:1px solid #E4E7EB;border-radius:10px;overflow:hidden"><div style="height:74px;background:%s"></div><div style="padding:8px"><div class="sm-p" style="width:80%%"></div><div class="sm-p" style="width:40%%;background:#101418"></div></div></div>' % c for c in ('#FFF6DA','#F6F7F4','#E3F3FC'))
-        inner = f'<div class="site-mock"><div class="sm-nav"><span class="sm-logo"></span><span></span><span></span><span></span><b style="width:28px;border-radius:50%"></b></div><div class="sm-h" style="width:46%"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px">{cards}</div></div>'
-        fl = f'<div class="float f-gsc" aria-hidden="true"><div class="fh">{real("shopify",label=False)}Store checklist</div><ul><li>{CHECK}Payments and shipping set</li><li>{CHECK}Product schema on</li><li>{CHECK}GA4 purchase tracking</li></ul></div>'
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("shop.yourbrand.in", inner)}{fl}</div>'
-    if kind == 'gtm':
-        rows = ''.join(f'<div style="display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:10px;padding:11px 16px;border-top:1px solid #E4E7EB;font-family:var(--mono);font-size:.74rem;color:#2B3138"><span>{n}</span><span style="color:#636B77">{t}</span><span style="color:#127A3E">Published</span></div>' for n,t in [('GA4 - Config','Google tag'),('GA4 - generate_lead','GA4 event'),('Ads - Lead conversion','Google Ads'),('GA4 - whatsapp_click','GA4 event'),('Consent - default','Consent mode')])
-        inner = f'<div style="padding:14px 16px;display:flex;align-items:center;gap:10px">{real("gtm",label=False).replace("<svg","<svg width=22 height=22")}<b style="color:#101418;font-weight:600">Workspace &middot; Tags</b></div><div style="display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:10px;padding:8px 16px;background:#F6F7F4;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;color:#636B77"><span>Name</span><span>Type</span><span>Status</span></div>{rows}'
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("tagmanager.google.com", inner)}</div>'
-    if kind == 'gsc':
-        bars = ''.join(f'<span style="--i:{i};flex:1;height:{h}%;background:{"#127A3E" if i%2==0 else "#9BD3B0"};border-radius:3px 3px 0 0"></span>' for i,h in enumerate([30,36,42,48,55,60,66,70,76,82,86,92]))
-        inner = f'<div style="padding:16px;display:grid;gap:14px"><div style="display:flex;align-items:center;gap:10px">{real("gsc",label=False).replace("<svg","<svg width=22 height=22")}<b style="color:#101418;font-weight:600">Page indexing</b></div><div style="height:130px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #E4E7EB">{bars}</div><div class="rows"><div><span>sitemap.xml</span><span>Success</span></div><div><span>Core Web Vitals (mobile)</span><span>Good</span></div><div><span>FAQ rich results</span><span>Valid</span></div></div></div>'
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("search.google.com/search-console", inner)}</div>'
-    if kind == 'ads':
-        org = lambda: '<div style="padding:12px 16px;border-top:1px solid #E4E7EB"><div class="serp"><div class="s-url"><i style="background:#D5D9DF"></i>competitor.com</div><div class="sm-p" style="width:70%;margin:6px 0"></div><div class="sm-p" style="width:90%"></div></div></div>'
-        ad = '''<div style="padding:12px 16px"><span style="display:flex;height:34px;border:1px solid #D5D9DF;border-radius:999px;align-items:center;padding:0 14px;font-size:.8rem;color:#3D4551">web design company near me</span></div><div style="padding:14px 16px;border-top:1px solid #E4E7EB;background:#FFF6DA"><div style="font-size:.72rem;color:#101418;font-weight:600;margin-bottom:6px">Sponsored</div><div class="serp"><div class="s-url"><i></i>yourbrand.in</div><div class="s-title">Website Design Company | Free Consultation</div><div class="s-desc">Mobile-first websites with SEO built in. Call or WhatsApp today.</div><div class="s-faq"><span>Services</span><span>Contact us</span></div></div></div>''' + org() + org()
-        rows = f'<div class="float f-gsc" aria-hidden="true"><div class="fh">{real("gads",label=False)}Conversions</div><div class="tagrow"><span>Lead form</span><span class="ok">Recording</span></div><div class="tagrow"><span>Calls from ads</span><span class="ok">Recording</span></div><div class="tagrow"><span>WhatsApp click</span><span class="ok">Recording</span></div></div>'
-        return f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("google.com/search", ad)}{rows}</div>'
-    return ''
-
-CURSOR = '<b class="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 12l-6.8 1.6L9.6 20.5z" fill="#101418" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></b>'
+# ---------------------------------------------------------------- hero: free audit tool
+# Each page's banner holds a working lead form. While nobody types, a demo types
+# "yourbrand.in" into the radar and lights up the checklist. Once a visitor types
+# their own address, the radar shows it and the list lights up with their input.
+AUDIT = {
+ None: ('Free website growth check', ['Mobile speed and Core Web Vitals','Google indexing and sitemap','Titles, headings and schema','GA4 and Tag Manager tracking','Forms, calls and WhatsApp leads'], ['ga4','gtm','gsc','gads','shopify','wordpress']),
+ 'website-development': ('Free website check', ['Mobile speed and Core Web Vitals','Design and trust on mobile','Titles, headings and schema','Forms and WhatsApp buttons','GA4 tracking']),
+ 'landing-page-development': ('Free landing page check', ['Load speed from an ad click','Headline and offer above the fold','Form length and friction','Conversion tracking','Match between ad and page']),
+ 'seo': ('Free SEO check', ['Google indexing and sitemap','Titles and meta descriptions','Schema and FAQ markup','Local SEO and Business Profile','Keywords your competitors rank for']),
+ 'web-application-development': ('Free web app check', ['Speed and Core Web Vitals','HTTPS and security headers','Sign-up and login flow','Mobile layout','Analytics events']),
+ 'app-development': ('Free app idea review', ['Website and store listing links','Features for version one','Android and iOS reach','Admin panel needs','Analytics events']),
+ 'shopify-development': ('Free Shopify store check', ['Store speed on mobile','Product page SEO and schema','Checkout and payments','GA4 purchase tracking','Collections and navigation']),
+ 'ga4-setup': ('Free GA4 tracking check', ['GA4 tag on every page','Key events for leads','Duplicate or missing tags','Referral and cross-domain issues','Consent mode']),
+ 'google-tag-manager': ('Free Tag Manager check', ['Container on every page','Tags, triggers and variables','Data layer events','Consent mode','Google Ads conversion tags']),
+ 'google-search-console': ('Free Search Console check', ['Property and verification','Sitemap status','Page indexing errors','Core Web Vitals report','Rich results']),
+ 'google-ads': ('Free Google Ads check', ['Conversion tracking','Landing page speed','Search terms and negatives','Ads and assets','Budget spent on wrong clicks']),
+}
 PAUSE = '<button class="stage-pause" type="button" aria-pressed="false" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>'
-def wrap_stage(html):
-    return f'<div class="stage-wrap">{html}{PAUSE}</div>'
 
-def home_visual():
-    return wrap_stage(f'<div class="stage stage-home stage-enter" aria-hidden="true">{win("yourbrand.in", SITE_MOCK.replace('<div class="sm-cta"><span></span>', '<div class="sm-cta"><span></span>' + CURSOR))}{f_gtm()}{f_gsc()}</div>')
+def audit_card(s=None):
+    slug = s['slug'] if s else None
+    a = AUDIT[slug]
+    title, checks = a[0], a[1]
+    icons = a[2] if len(a) > 2 else (s['tools'] + ['google'])[:6]
+    if len(icons) < 6: icons = (icons + ['google','pagespeed','ga4','gsc'])[:6]
+    orbit = ''.join(f'<span style="--a:{i*60}deg"><i>{real(k, label=False)}</i></span>' for i, k in enumerate(icons[:6]))
+    rows = ''.join(f'<li style="--i:{i}">{CHECK}<span>{E(c)}</span></li>' for i, c in enumerate(checks))
+    svc = s['name'] if s else 'Free website audit'
+    return f'''<div class="audit stage-wrap" id="free-audit" data-audit>
+  <form class="audit-form" id="hero-audit" action="https://api.web3forms.com/submit" method="POST" novalidate data-lead data-audit-form>
+    <div class="audit-top">
+      <h2 class="audit-title">{E(title)}</h2>
+      <p class="audit-sub">Type your website. We check these five things by hand and send you a written list of fixes on WhatsApp.</p>
+    </div>
+    <div class="audit-scan">
+      <div class="radar" aria-hidden="true"><div class="orbit">{orbit}</div><div class="sweep"></div><p class="radar-url"><b data-audit-url>yourbrand.in</b><i class="caret"></i></p></div>
+      <div><p class="audit-what">What we check</p><ul class="audit-list">{rows}</ul></div>
+    </div>
+    <input type="hidden" name="access_key" value="{ACCESS_KEY}">
+    <input type="hidden" name="subject" value="Free audit request from growfiiy.com">
+    <input type="hidden" name="from_name" value="Growfiiy website">
+    <input type="hidden" name="service" value="{E(svc)}">
+    <input type="hidden" name="page" value="">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="audit-fields">
+      <div class="field"><label for="audit-site">Your website</label><input id="audit-site" name="website" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.in" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label for="audit-phone">WhatsApp number</label><input id="audit-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required><span class="err" aria-live="polite"></span></div>
+    </div>
+    <button class="btn btn-yellow audit-btn" type="submit">Get my free audit {ARROW}</button>
+    <div class="status" role="status" aria-live="polite"></div>
+    <p class="audit-fine">{stroke('lock')}<span>Free, no obligation. We use your number only to send this audit. <a href="/privacy-policy">Privacy policy</a></span></p>
+  </form>
+  {PAUSE}
+</div>'''
 
 def tool_strip(keys, label='Tools we set up and build with'):
     t = ''.join(f'<span class="tool">{real(k)}{E(ICONS[k]["title"])}</span>' for k in keys)
@@ -379,10 +356,10 @@ def build_home():
       <span class="eyebrow">Websites, apps, SEO and Google Ads</span>
       <h1>Web development and SEO company in India</h1>
       <p class="lead">Growfiiy builds websites, landing pages, web apps and mobile apps, then grows them with SEO and Google Ads. Every site launches with GA4, Tag Manager and Search Console set up.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="/contact">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="#free-audit" data-audit-jump>Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
       <ul class="hero-facts"><li>{CHECK}Founded in {FOUNDED}</li><li>{CHECK}10 services</li><li>{CHECK}Clients across India and abroad</li></ul>
     </div>
-    {home_visual()}
+    {audit_card()}
   </div>
 </section>
 {tool_strip(['ga4','gtm','gsc','gads','wordpress','shopify','react','nextjs','flutter','nodejs'])}
@@ -478,9 +455,9 @@ def build_service(s):
     <span class="eyebrow">{gname} &middot; {E(s['name'])}</span>
     <h1>{E(s['h1'])}</h1>
     <p class="lead">{E(s['lead'])}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#enquire">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#free-audit" data-audit-jump>Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
   </div>
-  {wrap_stage(visual(s['visual']))}
+  {audit_card(s)}
 </div></section>
 <section class="section"><div class="wrap split top">
   <div>
