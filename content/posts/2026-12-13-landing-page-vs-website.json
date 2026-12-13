@@ -1,0 +1,50 @@
+{
+  "slug": "landing-page-vs-website",
+  "title": "Landing pages and websites compared",
+  "seo_title": "Landing Page vs Website: Which Does Your Business Need?",
+  "desc": "A website builds trust and covers everything you offer; a landing page converts one campaign's traffic. Here is when to use each, and when you need both.",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "read": "5 min read",
+  "tag": "Websites",
+  "answer": "A website is the full home of your business online, with many pages for many visitors. A landing page is a single page built for one campaign and one action, such as a quote request. If you run ads, you usually need both: the website for trust and search, landing pages for ad traffic.",
+  "howto": null,
+  "sections": [
+    {
+      "h": "What a website is for",
+      "p": [
+        "Your website answers every question a buyer might have: what you offer, who you are, where you work, proof and contact details. It ranks in Google for many searches, and people who hear about you elsewhere visit it to check you are real."
+      ]
+    },
+    {
+      "h": "What a landing page is for",
+      "p": [
+        "A landing page exists for one campaign. It repeats the ad's promise, removes the menu and other exits, answers the main objections and asks for one action. Because everything points to that action, it usually converts paid traffic better than a homepage."
+      ]
+    },
+    {
+      "h": "When a website is enough",
+      "p": [
+        "If most of your enquiries come from search, referrals and repeat customers, and you do not run paid ads, a well-built website with strong service pages is enough. Each service page can act as a landing page for its own searches."
+      ]
+    },
+    {
+      "h": "When you need landing pages",
+      "p": [
+        "Run Google Ads or social ads? Launching a project, course or offer with a deadline? Then give each campaign its own page. It also makes tracking cleaner, since every conversion on that page belongs to that campaign."
+      ]
+    },
+    {
+      "h": "Can one page do both jobs?",
+      "p": [
+        "Partly. A service page can be written to rank and convert. But ad traffic often needs a narrower message than an SEO page, and changing a ranking page for each campaign risks its rankings, so separate pages are safer."
+      ]
+    }
+  ],
+  "sources": [],
+  "services": [
+    "landing-page-development",
+    "website-development",
+    "google-ads"
+  ]
+}

@@ -620,3 +620,5 @@ a.card:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
 @media print{.site-header,.wa-float,.site-footer,.mesh{display:none;}}
+.article .sources{font-size:.92rem;}
+.article .sources li{font-size:.95rem;}

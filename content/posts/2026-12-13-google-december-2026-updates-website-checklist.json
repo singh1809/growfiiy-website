@@ -1,0 +1,93 @@
+{
+  "slug": "google-december-2026-updates-website-checklist",
+  "title": "What to check on your website after Google's December 2026 updates",
+  "seo_title": "Google December 2026 Core Update Website Checklist",
+  "desc": "Google ran a spam update on 8 and 9 December and announced a December 2026 core update. Here is what each one targets and what to check on your website.",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "read": "5 min read",
+  "tag": "SEO",
+  "answer": "Google's December 2026 spam update ran on 8 and 9 December and targeted sites breaking some of its spam policies, not link spam. Google has also announced a December core update focused on longer, more complex questions and personalised results. Check Search Console by date, look for spam policy problems, and strengthen pages that answer detailed buyer questions.",
+  "howto": null,
+  "sections": [
+    {
+      "h": "Two Google updates in one month",
+      "p": [
+        "The **December 2026 spam update** started on 8 December and finished on 9 December, according to Google's [Search Status Dashboard](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z). It applies worldwide and in all languages. As reported by Search Engine Roundtable, it targets sites that break some of Google's spam policies, but not link spam, and Google says recovery for affected sites can take months.",
+        "The **December 2026 core update** was announced in advance, which is new for Google. Google said it is scheduled for December 2026 and focuses on how its systems understand and rank relevant content, including longer and more complex questions and better personalised results for people who have personalisation turned on. When Google announced it, it had not given a start date. Its rollout will appear on the Search Status Dashboard."
+      ]
+    },
+    {
+      "h": "How to tell whether an update affected your site",
+      "ol": [
+        "Open the Performance report in [Search Console](/services/google-search-console) and look at clicks and impressions by day for the last three months.",
+        "Look for a clear change that starts on 8 or 9 December (spam update) or on the core update's rollout dates once Google publishes them.",
+        "Compare the same dates last year. December traffic drops for many businesses because of holidays and year-end budgets, which is not an update.",
+        "Check which pages changed. A drop across the whole site points to a site-wide issue; a drop on a few pages points to those pages.",
+        "Open the Manual actions and Security issues reports. A manual penalty or a hacked page is a different problem from an algorithm update and needs a different fix."
+      ]
+    },
+    {
+      "h": "Spam policy problems common on small business websites",
+      "p": [
+        "Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) list the practices that can push a site down. These are the ones we would check first on a business website:"
+      ],
+      "ul": [
+        "**Scaled content abuse**: many pages made mainly to rank, such as dozens of near-identical city pages that only swap the city name.",
+        "**Doorway pages**: pages that target a search and send people on to another page without adding anything.",
+        "**Keyword stuffing and hidden text**: the same phrase repeated unnaturally, or text hidden from visitors.",
+        "**Hacked content and user-generated spam**: injected links or pages on an outdated WordPress site, or spam in comments and forms.",
+        "**Thin affiliate or copied content**: pages that repeat a manufacturer's or another site's text with nothing added."
+      ]
+    },
+    {
+      "h": "Preparing for a core update about complex questions",
+      "p": [
+        "Business buyers rarely search one short phrase. They ask detailed questions before they get in touch: how long a project takes, what affects the cost, which platform suits them, what happens after launch. A core update that improves how Google handles longer questions rewards pages that answer these questions completely and plainly.",
+        "Go through your main service pages and add the answers your team gives on sales calls. Use clear headings, a short FAQ, real timelines and first-hand detail about your process. Our guide to [landing pages and websites](/blog/landing-page-vs-website) shows how to decide which page should answer which question."
+      ]
+    },
+    {
+      "h": "What not to do while an update rolls out",
+      "ul": [
+        "Do not rewrite or delete large parts of the site in the middle of a rollout. Wait until Google marks the update complete, then judge the impact.",
+        "Do not buy links or join link schemes to recover. That risks a different problem.",
+        "Do not publish dozens of thin new pages to target more searches. That is the scaled content abuse Google's policies describe.",
+        "Do not judge the impact on a few days of data. Compare full weeks before and after."
+      ]
+    },
+    {
+      "h": "When to get help",
+      "p": [
+        "If clicks fell sharply on 8 or 9 December, or after the core update finishes, and you cannot see why, a technical and content audit usually finds the cause. Our [SEO service](/services/seo) starts with exactly that audit, and our [website development](/services/website-development) team can fix structure, speed and content problems it finds."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Status Dashboard: December 2026 spam update",
+      "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z"
+    },
+    {
+      "title": "Google Search Central: Spam policies for Google web search",
+      "url": "https://developers.google.com/search/docs/essentials/spam-policies"
+    },
+    {
+      "title": "Search Engine Roundtable: Google December 2026 spam update has finished rolling out",
+      "url": "https://www.seroundtable.com/google-december-2026-spam-update-done-42721.html"
+    },
+    {
+      "title": "Search Engine Roundtable: Google December 2026 core update preannounced",
+      "url": "https://www.seroundtable.com/google-december-2026-core-update-preannounced-42615.html"
+    },
+    {
+      "title": "Google Search Central: Stay informed about Google Search",
+      "url": "https://developers.google.com/search/docs/ranking/stay-informed"
+    }
+  ],
+  "services": [
+    "seo",
+    "google-search-console",
+    "website-development"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "google-ai-search-clicks-search-console",
+  "title": "Google now shows clicks from AI answers in Search Console",
+  "seo_title": "AI Overviews and AI Mode Clicks in Search Console",
+  "desc": "Search Console now reports clicks and CTR from Google's AI Overviews and AI Mode. Here is how to read the new report and use it to protect your enquiries.",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "read": "5 min read",
+  "tag": "Search Console",
+  "answer": "Since 1 December 2026, the Generative AI performance report in Search Console shows clicks and click-through rate from AI Overviews and AI Mode, next to impressions. Compare those clicks with your normal search clicks, find the pages AI answers link to, and link Search Console to GA4 to see the same numbers beside your enquiries.",
+  "howto": null,
+  "sections": [
+    {
+      "h": "What changed in Search Console in December 2026",
+      "p": [
+        "On 1 December 2026 Google added clicks and click-through rate to the [Generative AI performance reports](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) in Search Console. Before that, the report only told you how often your pages appeared as a link inside AI Overviews or AI Mode. Now you can also see how many people clicked through to your site from those answers.",
+        "Two more additions are rolling out over the coming weeks. **Query groups** bundle similar searches into topics, because Google says it cannot show individual queries from AI features while meeting its privacy standards. **AI impression share** shows, for each topic with more than 100 impressions, what share of AI answers included at least one link to your site, as a range such as 20 to 40 percent. If you cannot see them yet, they have not reached your account."
+      ]
+    },
+    {
+      "h": "Why the new numbers matter for leads",
+      "p": [
+        "When an AI answer covers a question fully, fewer people need to click. Until now a business owner could only guess whether a drop in search traffic came from AI answers, from seasonality or from lower rankings. The new report separates AI clicks from the rest, so you can see which of your pages still earn visits from AI answers and which only collect impressions.",
+        "That changes what you fix. A guide that shows up in AI answers but gets no clicks may need a clearer reason to visit, such as a checklist, a tool or a worked example. A service page with good AI clicks but few enquiries needs a better form, WhatsApp button or offer, which is a [website problem](/services/website-development), not an SEO one."
+      ]
+    },
+    {
+      "h": "How to check your numbers in ten minutes",
+      "ol": [
+        "Open [Search Console](/services/google-search-console) and choose your property. If it is not set up yet, follow our [Search Console setup guide](/blog/google-search-console-setup) first.",
+        "Open the Generative AI performance report for Search in the Performance section.",
+        "Set the date range to the last three months and turn on Compare mode against the previous period. Google recommends this to separate steady traffic from short spikes.",
+        "Sort the Pages table by impressions. Note pages with many impressions but very few clicks, and pages with an unusually high click-through rate. The high-CTR pages show what works for your audience.",
+        "When query groups appear, check the AI impression share for your main service topics. Google says a low share can point to outdated or missing content."
+      ]
+    },
+    {
+      "h": "AI search data next to your enquiries in GA4",
+      "p": [
+        "On 10 December 2026 Google Analytics added a [Generative AI report](https://support.google.com/analytics/answer/19061024?hl=en) under Reports, then Search Console, then Generative AI. It shows impressions, clicks and click-through rate by page, country and device, with data from 18 May 2026 onwards.",
+        "To see it, Search Console must be linked to the web data stream in your GA4 property, and the Search Console collection must be published in your reports library. GA4 shows these AI numbers separately: it does not join them with sessions or key events. So compare the two by page yourself. A page with AI clicks but no form submissions or WhatsApp clicks is where to start. If your conversions are not tracked yet, our [GA4 setup](/services/ga4-setup) service records form fills, calls and WhatsApp clicks as key events."
+      ]
+    },
+    {
+      "h": "What Google says helps visibility in AI answers",
+      "p": [
+        "Google's [guide to generative AI features in Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) is clear that AI Overviews and AI Mode rely on the same core ranking and quality systems as normal results. Its advice for site owners:"
+      ],
+      "ul": [
+        "Publish original, first-hand content that is accurate, kept up to date and well organised, with relevant images or video.",
+        "Keep pages crawlable, give visitors a good page experience and reduce duplicate content.",
+        "Use Google Business Profile if you serve customers locally, and Merchant Center if you sell products.",
+        "Keep using structured data for rich results, but there is no special schema for AI features.",
+        "Google Search ignores llms.txt files and other special AI markup, and warns against splitting pages into chunks or mass-producing pages to target AI answers."
+      ]
+    },
+    {
+      "h": "Five things to do this month",
+      "ol": [
+        "Confirm Search Console is verified and your sitemap is submitted.",
+        "Link Search Console to GA4 and publish the Search Console collection.",
+        "Mark form submissions, calls and WhatsApp clicks as key events. Our guide on [GA4 and Google Tag Manager](/blog/ga4-vs-google-tag-manager) explains how the two work together.",
+        "Pick your three most important service pages and add first-hand detail only you can give: your process, timelines, examples and answers to the questions customers ask on calls.",
+        "Check the Generative AI report again at the end of the month and compare."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Search Central Blog: Deeper insights into your Search generative AI and property group performance in Search Console",
+      "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+    },
+    {
+      "title": "Google's Guide to Optimizing for Generative AI Features on Google Search",
+      "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+    },
+    {
+      "title": "Generative AI report, Analytics Help",
+      "url": "https://support.google.com/analytics/answer/19061024?hl=en"
+    },
+    {
+      "title": "Search Engine Roundtable: Search Console generative AI click, query and impression share data",
+      "url": "https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html"
+    }
+  ],
+  "services": [
+    "google-search-console",
+    "seo",
+    "ga4-setup"
+  ]
+}

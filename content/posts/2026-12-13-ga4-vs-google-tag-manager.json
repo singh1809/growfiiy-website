@@ -1,0 +1,50 @@
+{
+  "slug": "ga4-vs-google-tag-manager",
+  "title": "GA4 and Google Tag Manager compared",
+  "seo_title": "GA4 vs Google Tag Manager: What Is the Difference?",
+  "desc": "GA4 stores and reports your website data; Google Tag Manager sends the data. Learn how they work together and when you need both.",
+  "date": "2026-12-13",
+  "updated": "2026-12-13",
+  "read": "5 min read",
+  "tag": "Analytics",
+  "answer": "GA4 (Google Analytics 4) is where your website data is stored and reported. Google Tag Manager is the tool that sends that data, by firing tracking tags when visitors do something, such as submit a form. Most businesses use both: GTM to collect events and GA4 to analyse them.",
+  "howto": null,
+  "sections": [
+    {
+      "h": "What GA4 does",
+      "p": [
+        "GA4 is an analytics platform. It receives events (page views, clicks, form submissions, purchases), groups them into users and sessions, and shows reports on where visitors came from, what they did and which channels led to conversions. It is where marketing decisions are made."
+      ]
+    },
+    {
+      "h": "What Google Tag Manager does",
+      "p": [
+        "Google Tag Manager is a tag management system. You add one GTM snippet to your site, and from then on you add or edit tags for GA4, Google Ads, Meta and other tools inside GTM's dashboard. Triggers decide when each tag fires, for example when a form's thank-you message appears."
+      ]
+    },
+    {
+      "h": "How they work together",
+      "p": [
+        "A visitor submits your enquiry form. A GTM trigger notices the submission and fires a GA4 event tag named, say, generate_lead. GA4 receives the event, and because you marked generate_lead as a key event, it reports it as a conversion, which you can import into Google Ads."
+      ]
+    },
+    {
+      "h": "Do you need both?",
+      "p": [
+        "A small brochure site can run GA4 alone using its built-in enhanced measurement. As soon as you want to track forms reliably, run Google Ads conversions or add other platforms' pixels, GTM saves time and keeps your site's code clean."
+      ]
+    },
+    {
+      "h": "Quick comparison",
+      "p": [
+        "GA4 answers 'what happened and which marketing worked'. GTM answers 'what should be measured and when'. GA4 has reports and audiences; GTM has tags, triggers and variables. Neither replaces the other."
+      ]
+    }
+  ],
+  "sources": [],
+  "services": [
+    "ga4-setup",
+    "google-tag-manager",
+    "google-ads"
+  ]
+}
