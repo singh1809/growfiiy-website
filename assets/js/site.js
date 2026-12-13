@@ -87,6 +87,10 @@
       Array.prototype.forEach.call(fields, function (f) { if (!check(f) && !first) first = f; });
       if (first) { first.focus(); return; }
       sending = true;
+      var subj = form.querySelector('[name="subject"]');
+      var svc = form.querySelector('[name="service"]');
+      var nm = form.querySelector('[name="name"]');
+      if (subj) subj.value = 'New enquiry: ' + (svc && svc.value ? svc.value : 'General') + ' from ' + (nm ? nm.value.trim() : 'website visitor');
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = 'Sending...';
       status.className = 'status'; status.textContent = '';
