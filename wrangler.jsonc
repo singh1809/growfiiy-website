@@ -1,0 +1,32 @@
+{
+  // Growfiiy site + admin backend. Deployed by Cloudflare Workers Builds on every push to main.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "growfiiy-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-08",
+  // Rebuild the static pages from content/ before each deploy (blog posts saved from the admin panel).
+  "build": { "command": "python3 tools/build.py ." },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "growfiiy-db", "database_id": "a482bceb-6159-4ef8-b690-cf8afe22ae6e" }
+  ],
+  "routes": [
+    { "pattern": "growfiiy.com", "custom_domain": true },
+    { "pattern": "www.growfiiy.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "vars": {
+    "GITHUB_REPO": "singh1809/growfiiy-website",
+    "GITHUB_BRANCH": "main",
+    // SHA-256 of the one-time code used to create the first owner account.
+    "SETUP_CODE_HASH": "8d85668c24857c1f264dc3126229396879f5789665cd3109feb3b5f60c180dcd"
+  },
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}

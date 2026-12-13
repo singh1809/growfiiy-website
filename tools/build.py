@@ -715,9 +715,9 @@ def build_privacy():
 <main id="main">
 <section class="page-hero"><div class="mesh" aria-hidden="true"></div><div class="wrap" data-enter>{crumbs(items)}<h1>Privacy policy</h1><p class="lead">Last updated 13 December 2026. This page explains what information growfiiy.com collects and how it is used.</p></div></section>
 <section class="section" style="padding-top:24px"><div class="wrap"><div class="article prose">
-<h2>Information you send us</h2><p>When you use a contact form, we receive the details you enter: your name, email address, phone number, website address, the service you chose and your message. The form is delivered to our inbox by Web3Forms, a form-processing service. We use these details only to reply to your enquiry and to prepare a proposal.</p>
+<h2>Information you send us</h2><p>When you use a contact form, we receive the details you enter: your name, email address, phone number, website address, the service you chose and your message. The form is delivered to our inbox by Web3Forms, a form-processing service, and a copy is stored in our own database on Cloudflare so our team can follow up. We use these details only to reply to your enquiry and to prepare a proposal.</p>
 <h2>WhatsApp, phone and email</h2><p>If you contact us on WhatsApp, by phone or by email, we receive the information you share in that conversation and use it to respond to you.</p>
-<h2>Analytics and cookies</h2><p>We may use Google Analytics and Google Tag Manager to understand how visitors use this website, such as which pages are visited. These tools can set cookies. They do not give us your name or contact details.</p>
+<h2>Analytics and cookies</h2><p>We may use Google Analytics and Google Tag Manager to understand how visitors use this website, such as which pages are visited. These tools can set cookies. They do not give us your name or contact details.</p><p>We also count page views on our own server, without cookies, to see which pages are read. We record the page, the referring website, the country and the device type. To count daily visitors we keep a one-way code made from your connection details, which changes every day and is deleted after three days.</p>
 <h2>Sharing</h2><p>We do not sell your information. We share it only with services needed to run this website and reply to you, such as our form and email providers, or where the law requires it.</p>
 <h2>Your choices</h2><p>You can ask us to show, correct or delete the information we hold about you by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></div></section>
@@ -743,7 +743,7 @@ def build_404():
 def build_seo_files():
     urls = ''.join(f'<url><loc>{SITE}{x[0]}</loc><lastmod>{x[2] if len(x) > 2 else UPDATED}</lastmod><priority>{x[1]}</priority></url>\n' for x in PAGES)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n')
     svc = '\n'.join(f'- [{s["name"]}]({SITE}{url(s["slug"])}): {s["a"]}' for s in SERVICES)
     posts = '\n'.join(f'- [{p["title"]}]({SITE}/blog/{p["slug"]}): {p["answer"]}' for p in POSTS)
     write('llms.txt', f'''# Growfiiy
@@ -779,11 +779,35 @@ Prices are not published; every project is quoted in a written proposal.
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 ''')
+
+# ---------------------------------------------------------------- admin panel data (read by /admin)
+def build_admin_data():
+    import re as _r
+    pages = []
+    for x in PAGES:
+        path = x[0]
+        f = 'index.html' if path == '/' else path.lstrip('/') + '.html'
+        try: h = open(os.path.join(ROOT, f), encoding='utf-8').read()
+        except OSError: continue
+        g = lambda pat: (_r.search(pat, h, _r.S) or [None, ''])[1]
+        kind = 'Home' if path == '/' else 'Service' if path.startswith('/services/') else 'Blog post' if path.startswith('/blog/') else 'Page'
+        pages.append({'path': path, 'file': f, 'kind': kind, 'title': html.unescape(g(r'<title>(.*?)</title>')),
+                      'desc': html.unescape(g(r'<meta name="description" content="(.*?)"')), 'h1': html.unescape(_r.sub('<[^>]+>', '', g(r'<h1[^>]*>(.*?)</h1>'))),
+                      'lastmod': x[2] if len(x) > 2 else UPDATED, 'priority': x[1]})
+    os.makedirs(os.path.join(ROOT, 'admin', 'data'), exist_ok=True)
+    json.dump(pages, open(os.path.join(ROOT, 'admin', 'data', 'pages.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(POSTS, open(os.path.join(ROOT, 'admin', 'data', 'posts.json'), 'w'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__':
     build_home(); build_services_hub()
     for s in SERVICES: build_service(s)
     build_about(); build_locations(); build_contact(); build_blog(); build_privacy(); build_404()
-    build_seo_files()
+    build_seo_files(); build_admin_data()
     print('built', len(PAGES), 'indexable pages')

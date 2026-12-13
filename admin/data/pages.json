@@ -1,0 +1,222 @@
+[
+ {
+  "path": "/",
+  "file": "index.html",
+  "kind": "Home",
+  "title": "Website Development & SEO Company in India | Growfiiy",
+  "desc": "Growfiiy builds websites, landing pages, web apps and mobile apps, and runs SEO, Google Ads, GA4, GTM and Search Console setup for businesses since 2022.",
+  "h1": "Web development and SEO company in India",
+  "lastmod": "2026-12-13",
+  "priority": "1.0"
+ },
+ {
+  "path": "/services",
+  "file": "services.html",
+  "kind": "Page",
+  "title": "Web, App, SEO & Analytics Services | Growfiiy",
+  "desc": "Growfiiy's services: website, landing page, web app, mobile app and Shopify development, SEO, Google Ads, GA4, Tag Manager and Search Console setup.",
+  "h1": "Website, app, SEO and analytics services",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/website-development",
+  "file": "services/website-development.html",
+  "kind": "Service",
+  "title": "Website Development Company in India | Growfiiy",
+  "desc": "Website development for Indian and international businesses: WordPress or custom-coded sites, mobile-first, fast and SEO-ready from launch. Get a free audit.",
+  "h1": "Website development for businesses that want enquiries",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/landing-page-development",
+  "file": "services/landing-page-development.html",
+  "kind": "Service",
+  "title": "Landing Page Development Services | Growfiiy",
+  "desc": "High-converting landing pages for Google Ads, Meta Ads and product launches. Hand-coded, fast on mobile, with forms, WhatsApp and conversion tracking set up.",
+  "h1": "Landing pages built for paid traffic",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/seo",
+  "file": "services/seo.html",
+  "kind": "Service",
+  "title": "SEO Services in India for Growing Businesses | Growfiiy",
+  "desc": "SEO services for businesses in India and abroad: technical, on-page and local SEO, content, links and AI search visibility. Monthly reports and clear timelines.",
+  "h1": "SEO services that grow organic enquiries",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/web-application-development",
+  "file": "services/web-application-development.html",
+  "kind": "Service",
+  "title": "Web Application Development Company | Growfiiy",
+  "desc": "Custom web application development: customer portals, admin dashboards, booking systems, marketplaces and SaaS products, built secure and easy to use.",
+  "h1": "Web application development for portals, dashboards and SaaS",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/app-development",
+  "file": "services/app-development.html",
+  "kind": "Service",
+  "title": "Mobile App Development Company in India | Growfiiy",
+  "desc": "Android and iOS app development for businesses and startups: Flutter or React Native apps, native builds, admin panels and Play Store and App Store launch.",
+  "h1": "Android and iOS app development",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/shopify-development",
+  "file": "services/shopify-development.html",
+  "kind": "Service",
+  "title": "Shopify Store Development Services | Growfiiy",
+  "desc": "Shopify store development for D2C and product brands: store setup, theme customisation, payments, shipping, apps, speed and SEO for products and collections.",
+  "h1": "Shopify store development for product brands",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/ga4-setup",
+  "file": "services/ga4-setup.html",
+  "kind": "Service",
+  "title": "GA4 Setup & Configuration Services | Growfiiy",
+  "desc": "GA4 setup and audit: key events, conversions, e-commerce tracking, consent mode and clear reports, so you know which marketing brings in customers.",
+  "h1": "GA4 setup that tracks the actions that matter",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/google-tag-manager",
+  "file": "services/google-tag-manager.html",
+  "kind": "Service",
+  "title": "Google Tag Manager Setup Services | Growfiiy",
+  "desc": "Google Tag Manager setup and clean-up: GA4 and Google Ads tags, conversion tracking, Meta Pixel and consent mode, tested and documented for your team.",
+  "h1": "Google Tag Manager setup, done cleanly",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/google-search-console",
+  "file": "services/google-search-console.html",
+  "kind": "Service",
+  "title": "Google Search Console Setup & Optimization | Growfiiy",
+  "desc": "Search Console setup and optimisation: domain verification, sitemaps, indexing fixes, Core Web Vitals, structured data and monthly search query insights.",
+  "h1": "Google Search Console setup and optimisation",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/services/google-ads",
+  "file": "services/google-ads.html",
+  "kind": "Service",
+  "title": "Google Ads Management Services in India | Growfiiy",
+  "desc": "Google Ads management for leads and sales: Search, Performance Max, Shopping and YouTube campaigns with conversion tracking and clear monthly reports.",
+  "h1": "Google Ads management focused on leads and sales",
+  "lastmod": "2026-12-13",
+  "priority": "0.9"
+ },
+ {
+  "path": "/about",
+  "file": "about.html",
+  "kind": "Page",
+  "title": "About Growfiiy | Web Development & SEO Company Since 2022",
+  "desc": "Growfiiy is an Indian website development, SEO and app development company founded in 2022, working with businesses in India's major cities and worldwide.",
+  "h1": "About Growfiiy, a web development and SEO company",
+  "lastmod": "2026-12-13",
+  "priority": "0.7"
+ },
+ {
+  "path": "/locations",
+  "file": "locations.html",
+  "kind": "Page",
+  "title": "Web Development & SEO Services Across India | Growfiiy",
+  "desc": "Website development and SEO for businesses in Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Pune, tier 2 cities across India, and the US, UK and UAE.",
+  "h1": "Web development and SEO across India and worldwide",
+  "lastmod": "2026-12-13",
+  "priority": "0.7"
+ },
+ {
+  "path": "/contact",
+  "file": "contact.html",
+  "kind": "Page",
+  "title": "Contact Growfiiy | Free Website & SEO Audit",
+  "desc": "Contact Growfiiy on WhatsApp, phone or email for website, app, SEO, Google Ads or analytics work. Get a free website audit and a written proposal.",
+  "h1": "Contact Growfiiy",
+  "lastmod": "2026-12-13",
+  "priority": "0.8"
+ },
+ {
+  "path": "/blog",
+  "file": "blog.html",
+  "kind": "Page",
+  "title": "Blog: Website, SEO & Analytics Guides | Growfiiy",
+  "desc": "Practical guides on Google Search Console, GA4, Google Tag Manager, landing pages and SEO from the Growfiiy team.",
+  "h1": "Guides on websites, SEO and analytics",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/blog/google-ai-search-clicks-search-console",
+  "file": "blog/google-ai-search-clicks-search-console.html",
+  "kind": "Blog post",
+  "title": "AI Overviews and AI Mode Clicks in Search Console",
+  "desc": "Search Console now reports clicks and CTR from Google's AI Overviews and AI Mode. Here is how to read the new report and use it to protect your enquiries.",
+  "h1": "Google now shows clicks from AI answers in Search Console",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/blog/google-december-2026-updates-website-checklist",
+  "file": "blog/google-december-2026-updates-website-checklist.html",
+  "kind": "Blog post",
+  "title": "Google December 2026 Core Update Website Checklist",
+  "desc": "Google ran a spam update on 8 and 9 December and announced a December 2026 core update. Here is what each one targets and what to check on your website.",
+  "h1": "What to check on your website after Google's December 2026 updates",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/blog/landing-page-vs-website",
+  "file": "blog/landing-page-vs-website.html",
+  "kind": "Blog post",
+  "title": "Landing Page vs Website: Which Does Your Business Need?",
+  "desc": "A website builds trust and covers everything you offer; a landing page converts one campaign's traffic. Here is when to use each, and when you need both.",
+  "h1": "Landing pages and websites compared",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/blog/google-search-console-setup",
+  "file": "blog/google-search-console-setup.html",
+  "kind": "Blog post",
+  "title": "How to Set Up Google Search Console: Step-by-Step Guide",
+  "desc": "A step-by-step guide to setting up Google Search Console: add a domain property, verify with DNS, submit your sitemap, check indexing and link GA4.",
+  "h1": "Google Search Console setup, step by step",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/blog/ga4-vs-google-tag-manager",
+  "file": "blog/ga4-vs-google-tag-manager.html",
+  "kind": "Blog post",
+  "title": "GA4 vs Google Tag Manager: What Is the Difference?",
+  "desc": "GA4 stores and reports your website data; Google Tag Manager sends the data. Learn how they work together and when you need both.",
+  "h1": "GA4 and Google Tag Manager compared",
+  "lastmod": "2026-12-13",
+  "priority": "0.6"
+ },
+ {
+  "path": "/privacy-policy",
+  "file": "privacy-policy.html",
+  "kind": "Page",
+  "title": "Privacy Policy | Growfiiy",
+  "desc": "How growfiiy.com collects and uses information sent through its contact forms, WhatsApp, phone, email and analytics.",
+  "h1": "Privacy policy",
+  "lastmod": "2026-12-13",
+  "priority": "0.2"
+ }
+]

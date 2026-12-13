@@ -10,7 +10,7 @@ WA = "https://wa.me/916200954509"
 FOUNDED = "2022"
 ACCESS_KEY = "fe1016ed-736e-44eb-ac82-09f4c1a625aa"
 UPDATED = "2026-12-13"
-ASSET_V = "20261213f"
+ASSET_V = "20261213g"
 GTM_ID = "GTM-TQMRKVSM"          # e.g. "GTM-ABC1234": set this to switch Tag Manager on for every page
 GSC_VERIFY = "Q0pUHkeCNHtzM2xPjrT3PjGMXBNdUgScnH5F4fcLS4s"      # Search Console HTML-tag token, only if not verifying by DNS
 

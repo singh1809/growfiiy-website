@@ -85,6 +85,27 @@
     else if (a.closest('.mega, .svc-link, .groups') && href.indexOf('/services/') === 0) track('service_click', { click_location: loc, service_url: href });
   }, true);
 
+  /* Every lead is also saved to our own backend (admin panel). Web3Forms still emails it. */
+  function saveLead(form, isAudit) {
+    try {
+      var d = { kind: isAudit ? 'audit' : 'enquiry', page: location.pathname };
+      ['name', 'email', 'phone', 'website', 'service', 'message', 'botcheck'].forEach(function (k) {
+        var f = form.querySelector('[name="' + k + '"]');
+        if (f) d[k] = f.type === 'checkbox' ? f.checked : f.value;
+      });
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* Visit counter: one page view per load, no cookies */
+  try {
+    if (location.protocol.indexOf('http') === 0 && !/^\/(admin|api)/.test(location.pathname)) {
+      var hit = JSON.stringify({ p: location.pathname, r: document.referrer });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/hit', new Blob([hit], { type: 'application/json' }));
+      else fetch('/api/hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: hit, keepalive: true });
+    }
+  } catch (e) {}
+
   /* Lead forms -> Web3Forms */
   Array.prototype.forEach.call(document.querySelectorAll('form[data-lead]'), function (form) {
     var fields = form.querySelectorAll('[required]');
@@ -143,6 +164,7 @@
       var label = btn.innerHTML;
       btn.disabled = true; btn.textContent = 'Sending...';
       status.className = 'status'; status.textContent = '';
+      saveLead(form, isAudit);
       fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {

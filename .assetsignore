@@ -2,3 +2,10 @@ tools
 content
 README.md
 .assetsignore
+worker
+wrangler.jsonc
+node_modules
+package.json
+package-lock.json
+.wrangler
+.dev.vars

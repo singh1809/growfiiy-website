@@ -57,3 +57,19 @@ Workers & Pages → Create → Pages → Connect to Git → choose this repo.
 - Build output directory: `/`
 
 Every push to `main` deploys automatically.
+
+## Admin panel and backend
+
+- `growfiiy.com/admin` is the admin panel (static files in `admin/`). It talks to
+  `worker/index.js`, a Cloudflare Worker that also serves the static site.
+- Data lives in the Cloudflare D1 database `growfiiy-db` (binding `DB`). Tables are
+  created automatically on first request.
+- Public endpoints: `POST /api/lead` (site forms also save a copy here, besides
+  Web3Forms) and `POST /api/hit` (cookieless page-view counter).
+- First owner account: open `/admin`, enter the one-time setup code (its SHA-256 is
+  `SETUP_CODE_HASH` in `wrangler.jsonc`). After that, owners add users in the panel.
+- Blog publishing from the panel needs a Worker secret `GITHUB_TOKEN`: a fine-grained
+  GitHub token with Contents read/write on this repo. The panel commits the post
+  JSON; Workers Builds runs `python3 tools/build.py .` (see `wrangler.jsonc`) and deploys.
+- `tools/build.py` also writes `admin/data/pages.json` and `admin/data/posts.json`.
+- Local testing: `npx wrangler dev` (uses a local D1 copy).
