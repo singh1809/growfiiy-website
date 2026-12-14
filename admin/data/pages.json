@@ -160,6 +160,16 @@
   "priority": "0.6"
  },
  {
+  "path": "/blog/google-ads-featured-actions-landing-page",
+  "file": "blog/google-ads-featured-actions-landing-page.html",
+  "kind": "Blog post",
+  "title": "Google Ads Featured Actions Explained | Growfiiy",
+  "desc": "Google Ads featured actions add a Call, WhatsApp or form bar to your landing page in the Google app. See who gets it, what to check and how to turn it off.",
+  "h1": "Google Ads can now add a Call or WhatsApp bar to your landing page",
+  "lastmod": "2026-12-14",
+  "priority": "0.6"
+ },
+ {
   "path": "/blog/google-ai-search-clicks-search-console",
   "file": "blog/google-ai-search-clicks-search-console.html",
   "kind": "Blog post",

@@ -1,5 +1,107 @@
 [
  {
+  "slug": "google-ads-featured-actions-landing-page",
+  "title": "Google Ads can now add a Call or WhatsApp bar to your landing page",
+  "seo_title": "Google Ads Featured Actions Explained",
+  "desc": "Google Ads featured actions add a Call, WhatsApp or form bar to your landing page in the Google app. See who gets it, what to check and how to turn it off.",
+  "date": "2026-12-14",
+  "updated": "2026-12-14",
+  "time": "09:55",
+  "read": "5 min read",
+  "tag": "Google Ads",
+  "answer": "Featured actions is a Google Ads beta that places a Google-provided bar with a Call, WhatsApp or Request demo button at the top of your landing page, for people who tap your search ad in the Google Search app. It is on by default for eligible campaigns, so preview it and turn off any action your team cannot answer.",
+  "howto": null,
+  "sections": [
+   {
+    "h": "What featured actions add to your landing page",
+    "p": [
+     "In December 2026 Google published a help page for [featured actions](https://support.google.com/google-ads/answer/18952588?hl=en), a beta feature in Google Ads. When someone taps your search ad inside the Google Search app, your landing page opens with a banner from Google at the top. The banner offers one action, such as Call, WhatsApp or Request demo, and Google picks that action automatically from your communication goals.",
+     "The banner appears only in the Google Search app, and only for visitors who arrive from eligible search ads. People who reach your site from organic results, by typing your address, or in another browser or app see your page as normal. Google says a tap on the banner adds no extra fee. You pay only for the first ad click.",
+     "Search Engine Roundtable reported the help page on 1 December. Google has since labelled the feature a beta that is open to a limited number of advertisers who optimise for communication leads, so it may not have reached your account yet."
+    ]
+   },
+   {
+    "h": "Which campaigns get the banner by default",
+    "p": [
+     "Featured actions turn on by default. Google's help page says a campaign qualifies when all three of these are true:"
+    ],
+    "ul": [
+     "The account has at least one biddable communication conversion action. That means a phone call lead, a lead from messages or a submitted lead form that Google Ads is allowed to use for bidding.",
+     "The campaign does not use website call tracking through the Google tag. That is the setup where a small script swaps the phone number on your site for a [Google forwarding number](https://support.google.com/google-ads/answer/6095883) so that calls from the website can be counted.",
+     "You have not turned the feature off in your account settings."
+    ]
+   },
+   {
+    "h": "What the banner changes for a lead-driven business",
+    "p": [
+     "In plain terms, if you run search ads for enquiries and have told Google Ads that calls, chats or form fills are your goal, the bar can start appearing on your page without anyone on your team switching it on. For a business that takes enquiries on the phone and on WhatsApp, a contact button that stays in view can help. It also changes a page you designed, so a few things need checking:"
+    ],
+    "ul": [
+     "**Layout.** The bar sits at the top of your landing page. Look at how it sits next to your own header, offer and any sticky call or WhatsApp button you already have, so a visitor does not see two competing buttons.",
+     "**The channel Google picks.** You do not choose the action for each visitor. If the banner shows WhatsApp and nobody replies to WhatsApp on Sundays, you have paid for a click and lost the enquiry.",
+     "**Answering calls.** A Call button only helps if someone picks up during the hours your ads run. Check your ad schedule against your office hours.",
+     "**Reporting.** Google says featured actions measure leads from your website without adding tag code. The help page does not explain in detail how these leads appear next to the leads your own form or tracking records, so compare the two before you trust either number."
+    ]
+   },
+   {
+    "h": "How to preview and control featured actions",
+    "p": [
+     "The controls sit at account level, under one section of your settings. Here is the order we follow when we review a client account:"
+    ],
+    "ol": [
+     "Sign in to Google Ads, open the Admin menu and go to Account settings.",
+     "Expand the Featured actions section. If you cannot see it, your account is not eligible or the beta has not reached you yet.",
+     "Use the preview to see the mobile banner for each action type: Calls, WhatsApp messages and Lead forms.",
+     "For each action type, ask whether your team can reply within minutes during ad hours. Select Off for any action you cannot staff, and leave the rest on.",
+     "Open Goals, then the Conversions summary, and check which actions are primary. Google explains that [primary conversion actions](https://support.google.com/google-ads/answer/11461796) are reported in the Conversions column and used for bidding, while secondary actions are for observation only. Since featured actions depend on biddable communication conversions, this list decides what the banner can offer.",
+     "Write down the date you made these choices, so a later change in lead numbers is easy to explain."
+    ]
+   },
+   {
+    "h": "Getting your own landing page ready",
+    "p": [
+     "The banner does not replace a good landing page. If the page is slow, or the offer is hidden below a large image, many visitors will still leave. These fixes help whether the banner shows or not:"
+    ],
+    "ul": [
+     "Keep one clear action near the top of the page, and make it the same channel you are happy for Google to promote.",
+     "Check the top of the page on a small phone screen, so the headline and offer are still visible under any bar.",
+     "Track your own form submissions, call clicks and WhatsApp clicks as conversions. Our guide on [GA4 and Google Tag Manager](/blog/ga4-vs-google-tag-manager) explains how the two tools work together to record them.",
+     "Compare enquiry quality in your CRM or lead sheet for a few weeks, not just the number of leads in Google Ads."
+    ]
+   },
+   {
+    "h": "When to get help with your account",
+    "p": [
+     "If your landing page is really your home page, read [landing pages and websites compared](/blog/landing-page-vs-website) first. A page built for one offer and one action gives both your ads and this banner a clearer job.",
+     "If you are not sure which conversions are primary, or why a campaign is or is not eligible, our [Google Ads management](/services/google-ads) team can audit the account, clean up the goals and set the featured action controls to match how your team works. If the page itself needs work, our [landing page development](/services/landing-page-development) service builds fast mobile pages around calls, WhatsApp and short forms."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "title": "About featured actions (beta), Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/18952588?hl=en"
+   },
+   {
+    "title": "About primary and secondary conversion actions, Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/11461796"
+   },
+   {
+    "title": "Set up tracking calls to a phone number on a website, Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/6095883"
+   },
+   {
+    "title": "Search Engine Roundtable: New Google Ads featured actions",
+    "url": "https://www.seroundtable.com/google-ads-featured-actions-42655.html"
+   }
+  ],
+  "services": [
+   "google-ads",
+   "landing-page-development",
+   "ga4-setup"
+  ]
+ },
+ {
   "slug": "google-ai-search-clicks-search-console",
   "title": "Google now shows clicks from AI answers in Search Console",
   "seo_title": "AI Overviews and AI Mode Clicks in Search Console",
