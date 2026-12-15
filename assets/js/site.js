@@ -85,10 +85,23 @@
     else if (a.closest('.mega, .svc-link, .groups') && href.indexOf('/services/') === 0) track('service_click', { click_location: loc, service_url: href });
   }, true);
 
+  /* Google Ads click IDs: kept for 90 days so a lead can be matched to the ad click later */
+  var clickId = (function () {
+    var keys = ['gclid', 'gbraid', 'wbraid'], q = new URLSearchParams(location.search), found = null;
+    keys.forEach(function (k) { if (!found && q.get(k)) found = { type: k, value: q.get(k).slice(0, 200), ts: Date.now() }; });
+    try {
+      if (found) localStorage.setItem('gf_click', JSON.stringify(found));
+      else found = JSON.parse(localStorage.getItem('gf_click') || 'null');
+      if (found && Date.now() - found.ts > 90 * 864e5) { localStorage.removeItem('gf_click'); found = null; }
+    } catch (e) {}
+    return found;
+  })();
+
   /* Every lead is also saved to our own backend (admin panel). Web3Forms still emails it. */
   function saveLead(form, isAudit) {
     try {
       var d = { kind: isAudit ? 'audit' : 'enquiry', page: location.pathname };
+      if (clickId) d[clickId.type] = clickId.value;
       ['name', 'email', 'phone', 'website', 'service', 'message', 'botcheck'].forEach(function (k) {
         var f = form.querySelector('[name="' + k + '"]');
         if (f) d[k] = f.type === 'checkbox' ? f.checked : f.value;
@@ -165,11 +178,16 @@
       btn.disabled = true; btn.textContent = 'Sending...';
       status.className = 'status'; status.textContent = '';
       saveLead(form, isAudit);
-      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      var fd = new FormData(form);
+      if (clickId) fd.append(clickId.type, clickId.value);
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: fd })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (d) {
           if (d && d.success) {
-            track('generate_lead', { form_id: formId, service: svc && svc.value ? svc.value : 'General', lead_source: isAudit ? 'hero_audit' : 'website_form' });
+            var em = form.querySelector('[name="email"]'), ph = form.querySelector('[name="phone"]');
+            track('generate_lead', { form_id: formId, service: svc && svc.value ? svc.value : 'General', lead_source: isAudit ? 'hero_audit' : 'website_form',
+              lead_type: isAudit ? 'free_audit' : 'enquiry', page_path: location.pathname, ad_click: clickId ? clickId.type : '',
+              user_data: { email: em ? em.value.trim() : '', phone_number: ph ? ph.value.replace(/[^\d+]/g, '') : '' } });
             form.reset();
             form.dispatchEvent(new Event('lead:sent'));
             status.className = 'status ok';

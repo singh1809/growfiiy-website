@@ -540,3 +540,13 @@ a.card:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(
 @media print{.site-header,.wa-float,.site-footer,.mesh{display:none;}}
 .article .sources{font-size:.92rem;}
 .article .sources li{font-size:.95rem;}
+/* Ad landing pages (/lp/*): no menu, phone and audit button stay visible on phones */
+.lp-header .brand{cursor:default;}
+@media (max-width:960px){
+  .lp-header .nav-right .btn{display:inline-flex;}
+  .lp-header .nav-phone{display:inline-flex;padding:8px;}
+  .lp-header .nav-phone span{display:none;}
+}
+.lp-footer{padding:28px 0;}
+.lp-footer .foot-bottom{margin-top:0;border-top:0;padding-top:0;flex-wrap:wrap;gap:8px;}
+.lp-footer a{color:inherit;}

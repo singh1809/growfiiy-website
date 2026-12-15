@@ -816,9 +816,122 @@ def build_admin_data():
     json.dump(pages, open(os.path.join(ROOT, 'admin', 'data', 'pages.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump(POSTS, open(os.path.join(ROOT, 'admin', 'data', 'posts.json'), 'w'), ensure_ascii=False, indent=1)
 
+# ---------------------------------------------------------------- AD LANDING PAGES (/lp/*)
+# Short pages for Google Ads traffic: no menu, one goal (free audit or enquiry),
+# noindex and left out of the sitemap so they never compete with the SEO pages.
+LP = {
+ 'website-development': dict(
+   svc='website-development', path='/lp/website-development',
+   title='Website & Landing Page Development | Growfiiy',
+   desc='Business websites and ad landing pages, built fast and mobile-first with SEO and tracking set up. Scope and price in writing first. Get a free website audit.',
+   eyebrow='Website and landing page development',
+   h1='Websites and landing pages that bring enquiries',
+   lead='We design and build business websites on WordPress or custom code, and landing pages for Google Ads and Meta Ads. Every page launches fast on mobile, with on-page SEO, forms, WhatsApp buttons and tracking in place.',
+   offers=[('Business websites','WordPress or hand-coded HTML, CSS, JavaScript or Next.js. A WordPress site usually takes 5 to 10 working days; a custom-coded site 14 to 21.'),
+           ('Landing pages for ads','One page, one goal: hand-coded for speed, matched to your ad, with form, WhatsApp and conversion tracking set up.'),
+           ('Redesigns that keep rankings','Old URLs mapped to new pages with 301 redirects, so the pages that already rank on Google keep their place.')],
+   extra_faq=('How is a landing page different from a website?','A website has many pages for visitors who browse. A landing page is a single page built for one campaign and one action, such as a form fill, so visitors from an ad are not distracted by menus and other pages.')),
+ 'app-development': dict(
+   svc='app-development', path='/lp/app-development',
+   title='Android & iOS App Development Company | Growfiiy',
+   desc='Android and iOS apps from one Flutter or React Native codebase, with back end, admin panel and Play Store and App Store launch. Scope and price in writing first.',
+   eyebrow='Android and iOS app development',
+   h1='Android and iOS apps, planned in phases and launched on both stores',
+   lead='We plan, design and build mobile apps for Android and iOS, usually from one cross-platform codebase so you launch on both stores sooner. Every app includes a back end, an admin panel and help publishing on the Play Store and App Store.',
+   offers=[('Customer apps','Ordering, booking, loyalty and service request apps for your customers.'),
+           ('Business apps','Field staff, sales and delivery apps that connect to your systems.'),
+           ('First version for startups','A version one of your app idea, scoped tightly so real users can try it sooner.')],
+   extra_faq=None),
+ 'seo': dict(
+   svc='seo', path='/lp/seo',
+   title='SEO Services for Growing Businesses | Growfiiy',
+   desc='Technical, on-page and local SEO with a plain-language report every month. No ranking promises: we fix what holds your site back and show the work. Free SEO audit.',
+   eyebrow='SEO services',
+   h1='SEO services that grow enquiries from Google',
+   lead='We fix what stops Google from understanding your site, then build the pages and authority that earn rankings for the searches your buyers make. Each month you get a plain-language report of the work done and the movement seen.',
+   offers=[('Technical SEO','Indexing, sitemaps, speed, Core Web Vitals, schema and Search Console errors fixed.'),
+           ('On-page and content','Titles, headings and pages planned around what your customers actually search for.'),
+           ('Local SEO','Google Business Profile and city pages for businesses that serve customers in specific places.')],
+   extra_faq=None),
+}
+
+def lp_header():
+    return f"""<header class="site-header lp-header">
+  <div class="wrap nav">
+    <span class="brand"><img src="/assets/img/logo.png" alt="Growfiiy" width="87" height="34"></span>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:{PHONE_TEL}">{stroke('call')}<span>{PHONE}</span></a>
+      <a class="btn btn-primary" href="#free-audit" data-audit-jump>Free audit</a>
+    </div>
+  </div>
+</header>
+"""
+
+def lp_footer():
+    return f"""<footer class="site-footer lp-footer">
+  <div class="wrap">
+    <div class="foot-bottom"><span>&copy; <span data-year>2026</span> Growfiiy &middot; Website development, SEO and app development since {FOUNDED} &middot; <a href="tel:{PHONE_TEL}">{PHONE}</a> &middot; <a href="mailto:{EMAIL}">{EMAIL}</a></span><span><a href="/privacy-policy">Privacy policy</a></span></div>
+  </div>
+</footer>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Chat with Growfiiy on WhatsApp">{WA_SVG}</a>
+<script src="/assets/js/site.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+
+def build_lp(key):
+    L = LP[key]; s = SVC[L['svc']]
+    promises = [('Free audit first','Send your website or idea. We reply with a written list of what to fix or build, at no cost.'),
+                ('Price in writing','Scope, timeline and price are agreed in a written proposal before any work starts.'),
+                ('You own everything','Domain, hosting, store and analytics accounts stay in your name.'),
+                ('You approve each step','Nothing moves to the next stage until you sign it off.')]
+    prom = ''.join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in promises[1:])
+    offers = ''.join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in L['offers'])
+    inc = ''.join(f'<li>{CHECK}<span>{E(x)}</span></li>' for x in s['included'])
+    steps = ''.join(f'<li><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a,b in s['steps'])
+    faqs = ([L['extra_faq']] if L['extra_faq'] else []) + s['faqs'][:4]
+    timeline = s['timeline'] or 'The timeline depends on your scope and is confirmed in writing in your proposal before work starts.'
+    body = f"""{lp_header()}
+<main id="main">
+<section class="page-hero"><div class="mesh" aria-hidden="true"></div><div class="wrap hero-grid">
+  <div data-enter>
+    <span class="eyebrow">{E(L['eyebrow'])}</span>
+    <h1>{E(L['h1'])}</h1>
+    <p class="lead">{E(L['lead'])}</p>
+    <ul class="checks" style="margin:20px 0 28px">{''.join(f'<li>{CHECK}<span>{E(a)}</span></li>' for a,_ in promises)}</ul>
+    <div class="btn-row"><a class="btn btn-primary" href="#enquire">Get a quote</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+  </div>
+  {audit_card(s)}
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="head"><div><h2>What we build for you</h2></div><p>{E(timeline)}</p></div>
+  <div class="cards">{offers}</div>
+</div></section>
+<section class="section soft"><div class="wrap split top">
+  <div><h2>What's included</h2><p class="lead">Everything below is listed in your written proposal, so you know exactly what you are paying for.</p></div>
+  <ul class="checks">{inc}</ul>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="head"><div><h2>How we work with you</h2></div><p>Growfiiy has worked with businesses across India and abroad since {FOUNDED}.</p></div>
+  <div class="cards">{prom}</div>
+</div></section>
+<section class="section dark"><div class="wrap">
+  <div class="head"><div><h2>How the project runs</h2></div><p>You approve each step before the next one starts.</p></div>
+  <ol class="steps">{steps}</ol>
+</div></section>
+<section class="section soft"><div class="wrap faq-wrap">
+  <div><h2>Questions</h2><p>Something else? <a class="tlink" href="{WA}" target="_blank" rel="noopener">Send a WhatsApp</a> or call <a class="tlink" href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
+  {faq_html(faqs)}
+</div></section>
+{enquire_section(s['slug'], 'Get a quote', 'Tell us what you need. We reply with questions or next steps, and a written proposal if the project fits.')}
+</main>
+"""
+    write(L['path'].lstrip('/') + '.html', head(L['title'], L['desc'], L['path'], noindex=True) + body + lp_footer())
+
 if __name__ == '__main__':
     build_home(); build_services_hub()
     for s in SERVICES: build_service(s)
     build_about(); build_locations(); build_contact(); build_blog(); build_privacy(); build_404()
+    for k in LP: build_lp(k)
     build_seo_files(); build_admin_data()
     print('built', len(PAGES), 'indexable pages')
