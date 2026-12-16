@@ -1,7 +1,7 @@
 /**
  * Growfiiy backend: serves the static site and runs the admin API.
  *
- *   POST /api/lead            public: saves an enquiry or free-audit request
+ *   POST /api/lead            public: saves an enquiry or free-audit request, then emails the person an auto-reply (Resend)
  *   POST /api/hit             public: counts a page view (no cookies)
  *   /api/auth/*               login, logout, first-owner setup, password change
  *   /api/admin/*              admin panel data (needs a login session)
@@ -85,7 +85,57 @@ async function log(env, user, action, detail = '') {
 }
 
 /* ------------------------------------------------------------------ public: leads and visits */
-async function saveLead(req, env) {
+/* ---------- Auto-reply to the person who filled the form (Resend) ----------
+ * Needs the Worker secret RESEND_API_KEY and growfiiy.com verified in Resend.
+ * Without the secret nothing is sent and the lead is still saved as before. */
+const AUTO_FROM = 'Growfiiy <info@growfiiy.com>';
+const AUTO_REPLY_TO = 'info@growfiiy.com';
+const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function autoReplyContent(lead, kind) {
+  const first = (lead.name || '').trim().split(/\s+/)[0] || 'there';
+  const audit = kind === 'audit' || /audit/i.test(lead.service);
+  const svc = lead.service && !/audit/i.test(lead.service) ? lead.service : '';
+  const subject = audit ? 'We received your free website audit request | Growfiiy'
+    : `We received your enquiry${svc ? ' about ' + svc : ''} | Growfiiy`;
+  const intro = audit
+    ? 'Thanks for asking Growfiiy for a free website audit. We will check your website and send you a written list of what to fix, at no cost.'
+    : `Thanks for contacting Growfiiy${svc ? ' about ' + svc : ''}. We have your details and will get back to you shortly.`;
+  const steps = audit
+    ? ['We review your website for speed, mobile issues, SEO and tracking.', 'You get a short written list of fixes, usually within 1 working day.', 'If you want help with the fixes, we send a written proposal with scope and price.']
+    : ['We read your message and reply with any questions, usually within 1 working day.', 'If the project fits, you get a written proposal with scope, timeline and price.', 'Nothing starts until you approve it.'];
+  const text = [`Hi ${first},`, '', intro, '', 'What happens next:', ...steps.map((x, i) => `${i + 1}. ${x}`), '',
+    'Need to talk sooner? Call or WhatsApp +91 6200954509, or reply to this email.', '', 'Saurav Kumar', 'Growfiiy', 'https://growfiiy.com', '',
+    'You are getting this email because this address was entered in a form on growfiiy.com.'].join('\n');
+  const html = `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f6f8;padding:24px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px;padding:28px">
+<tr><td style="font-size:20px;font-weight:bold;padding-bottom:16px">Growfiiy</td></tr>
+<tr><td style="font-size:15px;line-height:1.6">
+<p style="margin:0 0 14px">Hi ${esc(first)},</p>
+<p style="margin:0 0 14px">${esc(intro)}</p>
+<p style="margin:0 0 6px;font-weight:bold">What happens next</p>
+<ol style="margin:0 0 16px;padding-left:20px">${steps.map((x) => `<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>
+<p style="margin:0 0 20px">Need to talk sooner? <a href="tel:+916200954509" style="color:#1a56db">Call +91 6200954509</a>, <a href="https://wa.me/916200954509" style="color:#1a56db">send a WhatsApp</a>, or just reply to this email.</p>
+<p style="margin:0">Saurav Kumar<br>Growfiiy &middot; <a href="https://growfiiy.com" style="color:#1a56db">growfiiy.com</a></p>
+</td></tr>
+<tr><td style="font-size:12px;color:#6b7280;padding-top:22px;line-height:1.5">You are getting this email because this address was entered in a form on growfiiy.com. If that wasn't you, you can ignore it.</td></tr>
+</table></td></tr></table></body></html>`;
+  return { subject, text, html };
+}
+async function sendAutoReply(env, lead, kind) {
+  if (!env.RESEND_API_KEY || !lead.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return;
+  const { subject, text, html } = autoReplyContent(lead, kind);
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: AUTO_FROM, to: [lead.email], reply_to: AUTO_REPLY_TO, subject, text, html }),
+    });
+    if (!r.ok) console.error('auto-reply failed', r.status, (await r.text()).slice(0, 300));
+  } catch (e) { console.error('auto-reply error', e && e.message); }
+}
+
+async function saveLead(req, env, ctx) {
   const d = await body(req);
   if (!d) return fail('Bad request');
   if (d.botcheck) return json({ ok: true });
@@ -102,6 +152,7 @@ async function saveLead(req, env) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(now(), dayIST(), kind, lead.name, lead.email, lead.phone, lead.website, lead.service, lead.message, lead.page,
       (req.cf && req.cf.country) || '', ip, now()).run();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(sendAutoReply(env, lead, kind));
   return json({ ok: true });
 }
 
@@ -538,7 +589,7 @@ async function admin(req, env, url, path) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const path = url.pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(req);
@@ -549,7 +600,7 @@ export default {
     }
     try {
       await init(env);
-      if (path === '/api/lead' && req.method === 'POST') return await saveLead(req, env);
+      if (path === '/api/lead' && req.method === 'POST') return await saveLead(req, env, ctx);
       if (path === '/api/hit' && req.method === 'POST') return await countHit(req, env);
       if (path.startsWith('/api/auth/')) return await authRoutes(req, env, path);
       if (path.startsWith('/api/admin/')) return await admin(req, env, url, path);
