@@ -306,9 +306,15 @@ def audit_card(s=None):
   {PAUSE}
 </div>'''
 
-def tool_strip(keys, label='Tools we set up and build with'):
+def tool_strip(keys, label='Tools we set up and build with', scroll=False):
     t = ''.join(f'<span class="tool">{real(k)}{E(ICONS[k]["title"])}</span>' for k in keys)
-    return f'<div class="tools"><div class="wrap"><p>{label}</p>{t}</div></div>'
+    if not scroll:
+        return f'<div class="tools"><div class="wrap"><p>{label}</p>{t}</div></div>'
+    # Auto-scrolling strip: the list is repeated once (hidden from screen readers) so the loop is seamless
+    t2 = ''.join(f'<span class="tool">{real(k, label=False)}{E(ICONS[k]["title"])}</span>' for k in keys)
+    return (f'<div class="tools tools-scroll"><div class="wrap"><p>{label}</p></div>'
+            f'<div class="marquee"><div class="marquee-track"><div class="marquee-set">{t}</div>'
+            f'<div class="marquee-set" aria-hidden="true">{t2}</div></div></div></div>')
 
 def groups_html():
     out = ''
@@ -370,7 +376,7 @@ def build_home():
     {audit_card()}
   </div>
 </section>
-{tool_strip(['ga4','gtm','gsc','gads','wordpress','shopify','react','nextjs','flutter','nodejs'])}
+{tool_strip(['ga4','gtm','gsc','gads','claude','gemini','n8n','zapier','make','langchain','react','nextjs','typescript','tailwind','nodejs','python','wordpress','shopify','flutter','firebase','supabase','docker','vercel','cloudflare'], 'Tools we set up and build with, from custom code to AI automation', scroll=True)}
 <section class="section" id="services"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Services</span><h2>Ten services in three groups</h2></div><p>Start with the one you need now. Every website we build is ready for SEO, ads and tracking later.</p></div>
   {groups_html()}
