@@ -4,7 +4,7 @@
   "seo_title": "Landing Page vs Website: Which Does Your Business Need?",
   "desc": "A website builds trust and covers everything you offer; a landing page converts one campaign's traffic. Here is when to use each, and when you need both.",
   "date": "2026-12-13",
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "read": "5 min read",
   "tag": "Websites",
   "answer": "A website is the full home of your business online, with many pages for many visitors. A landing page is a single page built for one campaign and one action, such as a quote request. If you run ads, you usually need both: the website for trust and search, landing pages for ad traffic.",
@@ -19,7 +19,8 @@
     {
       "h": "What a landing page is for",
       "p": [
-        "A landing page exists for one campaign. It repeats the ad's promise, removes the menu and other exits, answers the main objections and asks for one action. Because everything points to that action, it usually converts paid traffic better than a homepage."
+        "A landing page exists for one campaign. It repeats the ad's promise, removes the menu and other exits, answers the main objections and asks for one action. Because everything points to that action, it usually converts paid traffic better than a homepage.",
+        "Google Ads also rewards this match: [landing page experience](https://support.google.com/google-ads/answer/2404197), meaning how relevant and useful the page is to people who click your ad, is one of the three parts of Quality Score."
       ]
     },
     {
@@ -41,7 +42,20 @@
       ]
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "About Quality Score for Search campaigns (Google Ads Help)",
+      "url": "https://support.google.com/google-ads/answer/2404197"
+    },
+    {
+      "title": "Optimise your ads and landing pages (Google Ads Help)",
+      "url": "https://support.google.com/google-ads/answer/6238826"
+    },
+    {
+      "title": "SEO Starter Guide (Google Search Central)",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    }
+  ],
   "services": [
     "landing-page-development",
     "website-development",

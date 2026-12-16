@@ -4,7 +4,7 @@
   "seo_title": "GA4 vs Google Tag Manager: What Is the Difference?",
   "desc": "GA4 stores and reports your website data; Google Tag Manager sends the data. Learn how they work together and when you need both.",
   "date": "2026-12-13",
-  "updated": "2026-12-13",
+  "updated": "2026-12-16",
   "read": "5 min read",
   "tag": "Analytics",
   "answer": "GA4 (Google Analytics 4) is where your website data is stored and reported. Google Tag Manager is the tool that sends that data, by firing tracking tags when visitors do something, such as submit a form. Most businesses use both: GTM to collect events and GA4 to analyse them.",
@@ -31,7 +31,7 @@
     {
       "h": "Do you need both?",
       "p": [
-        "A small brochure site can run GA4 alone using its built-in enhanced measurement. As soon as you want to track forms reliably, run Google Ads conversions or add other platforms' pixels, GTM saves time and keeps your site's code clean."
+        "A small brochure site can run GA4 alone using its built-in [enhanced measurement](https://support.google.com/analytics/answer/9216061). As soon as you want to track forms reliably, run Google Ads conversions or add other platforms' pixels, GTM saves time and keeps your site's code clean."
       ]
     },
     {
@@ -41,7 +41,20 @@
       ]
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "Introduction to Tag Manager (Tag Manager Help)",
+      "url": "https://support.google.com/tagmanager/answer/6102821"
+    },
+    {
+      "title": "Enhanced measurement events (Analytics Help)",
+      "url": "https://support.google.com/analytics/answer/9216061"
+    },
+    {
+      "title": "About key events (Analytics Help)",
+      "url": "https://support.google.com/analytics/answer/9267568"
+    }
+  ],
   "services": [
     "ga4-setup",
     "google-tag-manager",

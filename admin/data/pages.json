@@ -160,6 +160,16 @@
   "priority": "0.6"
  },
  {
+  "path": "/blog/website-development-cost-india",
+  "file": "blog/website-development-cost-india.html",
+  "kind": "Blog post",
+  "title": "Website Development Cost in India: What You Pay For",
+  "desc": "Why website quotes in India vary so much, the six things that set the price, the yearly running costs, and a checklist to compare quotes before you sign.",
+  "h1": "What decides the cost of a website or app in India",
+  "lastmod": "2026-12-16",
+  "priority": "0.6"
+ },
+ {
   "path": "/blog/google-ads-featured-actions-landing-page",
   "file": "blog/google-ads-featured-actions-landing-page.html",
   "kind": "Blog post",
@@ -196,7 +206,7 @@
   "title": "Landing Page vs Website: Which Does Your Business Need?",
   "desc": "A website builds trust and covers everything you offer; a landing page converts one campaign's traffic. Here is when to use each, and when you need both.",
   "h1": "Landing pages and websites compared",
-  "lastmod": "2026-12-13",
+  "lastmod": "2026-12-16",
   "priority": "0.6"
  },
  {
@@ -206,7 +216,7 @@
   "title": "How to Set Up Google Search Console: Step-by-Step Guide",
   "desc": "A step-by-step guide to setting up Google Search Console: add a domain property, verify with DNS, submit your sitemap, check indexing and link GA4.",
   "h1": "Google Search Console setup, step by step",
-  "lastmod": "2026-12-13",
+  "lastmod": "2026-12-16",
   "priority": "0.6"
  },
  {
@@ -216,7 +226,7 @@
   "title": "GA4 vs Google Tag Manager: What Is the Difference?",
   "desc": "GA4 stores and reports your website data; Google Tag Manager sends the data. Learn how they work together and when you need both.",
   "h1": "GA4 and Google Tag Manager compared",
-  "lastmod": "2026-12-13",
+  "lastmod": "2026-12-16",
   "priority": "0.6"
  },
  {

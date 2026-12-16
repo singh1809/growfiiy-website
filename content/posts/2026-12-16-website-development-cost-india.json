@@ -1,0 +1,97 @@
+{
+  "slug": "website-development-cost-india",
+  "title": "What decides the cost of a website or app in India",
+  "seo_title": "Website Development Cost in India: What You Pay For",
+  "desc": "Why website quotes in India vary so much, the six things that set the price, the yearly running costs, and a checklist to compare quotes before you sign.",
+  "date": "2026-12-16",
+  "updated": "2026-12-16",
+  "time": "18:00",
+  "read": "4 min read",
+  "tag": "Websites",
+  "answer": "The cost of a website in India depends on six things: how many unique page designs it needs, who writes the content, the features it must run, the platform, the tracking and integrations, and the SEO work included. Add yearly running costs such as the domain, hosting and any platform subscription before you compare quotes.",
+  "howto": null,
+  "sections": [
+    {
+      "h": "Why quotes for the same website differ so much",
+      "p": [
+        "Two agencies can quote very different prices for what sounds like the same brief, because \"a five-page website\" can mean a theme with your logo dropped in, or a site designed, written, coded and set up to bring in enquiries. Neither quote is wrong. They describe different work.",
+        "The way to compare them is to break each quote into the same parts. Once you know what each part covers, a low quote and a high quote become easy to read side by side."
+      ]
+    },
+    {
+      "h": "The six things that set the price of a website",
+      "p": [
+        "Almost every website quote is built from the same six parts. Ask for each one to be written down."
+      ],
+      "ul": [
+        "**Unique page designs.** A home page, a service page layout and a contact page are three designs, even if the service layout is reused ten times. More unique layouts mean more design and build time.",
+        "**Content.** Writing the text, choosing photos and planning which search terms each page targets is often the largest hidden cost. Check whether the quote includes it or expects you to send everything.",
+        "**Features.** Booking, payments, customer logins, calculators or a product catalogue add development and testing time. A site that only shows information costs less than one that stores data.",
+        "**Platform.** WordPress with a theme, a custom-coded site and a hosted store such as Shopify each have different build and running costs.",
+        "**Tracking and integrations.** GA4, Google Tag Manager, conversion tracking for ads, WhatsApp buttons and a CRM or email tool all need setup and testing.",
+        "**SEO and speed setup.** Titles, descriptions, schema, a sitemap, Search Console and fast loading on mobile take time at launch, and are hard to add well later."
+      ]
+    },
+    {
+      "h": "Running costs you pay every year",
+      "p": [
+        "The build is a one-time cost. A website also has running costs, and a quote that leaves them out is not complete. Expect a yearly domain renewal, hosting, business email if you use it, any paid plugin or theme licence, and maintenance such as updates, backups and small edits.",
+        "Hosted platforms replace hosting with a subscription. On [Shopify's India pricing page](https://www.shopify.com/in/pricing), the Basic plan is listed at ₹1,499 a month and Grow at ₹5,599 a month when paid yearly, with a 2% and 1% fee on payments through third-party gateways. Paid Shopify apps and themes are extra.",
+        "Mobile apps have store fees on top of development. Google Play charges a [one-time US$25 registration fee](https://support.google.com/googleplay/android-developer/answer/6112435), and the Apple Developer Program costs 99 USD per membership year, shown in local currency when you enrol."
+      ]
+    },
+    {
+      "h": "Landing pages, stores and apps are priced differently",
+      "p": [
+        "A [landing page](/services/landing-page-development) is one page built for one campaign, so the build is smaller than a full website, but it is only useful with ad spend behind it. Our guide to [landing pages and websites](/blog/landing-page-vs-website) explains when you need each.",
+        "A [Shopify store](/services/shopify-development) costs more to set up than a brochure site because of products, collections, payments, shipping rules and taxes, and it has a monthly subscription for as long as the store runs.",
+        "An app usually costs the most. It needs screens for Android and iOS, a back end, often an admin panel, testing on real devices, store submissions and updates whenever Android or iOS changes."
+      ]
+    },
+    {
+      "h": "A checklist for comparing website quotes",
+      "p": [
+        "Before you choose, check that every quote answers the same questions in writing."
+      ],
+      "ol": [
+        "Which pages and features are included, listed one by one.",
+        "Who writes the content and supplies the photos.",
+        "Whose name the domain, hosting, Google Analytics, Search Console and ad accounts are in. They should be yours.",
+        "What SEO setup is included at launch: titles, descriptions, schema, sitemap and Search Console.",
+        "Which actions are tracked, such as form submissions, calls and WhatsApp clicks.",
+        "How many rounds of changes are included, and the timeline for each stage.",
+        "What support after launch costs, and what the yearly running costs will be."
+      ]
+    },
+    {
+      "h": "The cheap build that costs more later",
+      "p": [
+        "The lowest quote often leaves out the parts that bring enquiries: content written for search, tracking and speed. Adding them after launch usually means paying again for work on pages that are already live.",
+        "Google's guidance on [helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) asks whether a page gives visitors a good experience as well as useful information. A site built only to look finished rarely passes that test. Put the budget into fewer pages that answer buyers' questions well, then add pages as the business grows. Our [website development](/services/website-development) proposals list every part above, so you can compare them line by line."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Shopify pricing for India (Shopify)",
+      "url": "https://www.shopify.com/in/pricing"
+    },
+    {
+      "title": "Get started with Play Console (Play Console Help)",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6112435"
+    },
+    {
+      "title": "Become a member, Apple Developer Program (Apple Developer)",
+      "url": "https://developer.apple.com/programs/enroll/"
+    },
+    {
+      "title": "Creating helpful, reliable, people-first content (Google Search Central)",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    }
+  ],
+  "services": [
+    "website-development",
+    "landing-page-development",
+    "shopify-development"
+  ]
+}

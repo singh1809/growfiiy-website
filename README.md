@@ -39,7 +39,8 @@ kept off the live site by `.assetsignore`.
 - `assets/css/site.css`: the whole design system (Stripe-inspired, Growfiiy black and yellow)
 - `assets/js/site.js`: header, services menu, mobile menu, lead forms
 - `assets/fonts/`: Geist and Geist Mono (SIL Open Font License), self-hosted
-- `assets/img/`: logo, icon and social share image
+- `assets/img/`: logo, icon and social share image; `assets/img/blog/` holds one share image per post,
+  made with `python3 tools/make_og_images.py` (needs Playwright or Chrome)
 - Tool icons are inline SVGs from Simple Icons (CC0)
 
 CSS and JS are linked with `?v=DATE`. Change that value in every page after editing them so visitors get the new file.
