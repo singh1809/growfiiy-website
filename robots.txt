@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://growfiiy.com/sitemap.xml
