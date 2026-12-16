@@ -92,34 +92,44 @@ const AUTO_FROM = 'Growfiiy <info@growfiiy.com>';
 const AUTO_REPLY_TO = 'info@growfiiy.com';
 const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function autoReplyContent(lead, kind) {
-  const first = (lead.name || '').trim().split(/\s+/)[0] || 'there';
+  const first = (lead.name || '').trim().split(/\s+/)[0] || '';
+  const greet = first ? `Dear ${first},` : 'Hello,';
   const audit = kind === 'audit' || /audit/i.test(lead.service);
   const svc = lead.service && !/audit/i.test(lead.service) ? lead.service : '';
-  const subject = audit ? 'We received your free website audit request | Growfiiy'
-    : `We received your enquiry${svc ? ' about ' + svc : ''} | Growfiiy`;
-  const intro = audit
-    ? 'Thanks for asking Growfiiy for a free website audit. We will check your website and send you a written list of what to fix, at no cost.'
-    : `Thanks for contacting Growfiiy${svc ? ' about ' + svc : ''}. We have your details and will get back to you shortly.`;
-  const steps = audit
-    ? ['We review your website for speed, mobile issues, SEO and tracking.', 'You get a short written list of fixes, usually within 1 working day.', 'If you want help with the fixes, we send a written proposal with scope and price.']
-    : ['We read your message and reply with any questions, usually within 1 working day.', 'If the project fits, you get a written proposal with scope, timeline and price.', 'Nothing starts until you approve it.'];
-  const text = [`Hi ${first},`, '', intro, '', 'What happens next:', ...steps.map((x, i) => `${i + 1}. ${x}`), '',
-    'Need to talk sooner? Call or WhatsApp +91 6200954509, or reply to this email.', '', 'Saurav Kumar', 'Growfiiy', 'https://growfiiy.com', '',
-    'You are getting this email because this address was entered in a form on growfiiy.com.'].join('\n');
-  const html = `<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2430">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f6f8;padding:24px 12px"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:10px;padding:28px">
-<tr><td style="font-size:20px;font-weight:bold;padding-bottom:16px">Growfiiy</td></tr>
-<tr><td style="font-size:15px;line-height:1.6">
-<p style="margin:0 0 14px">Hi ${esc(first)},</p>
-<p style="margin:0 0 14px">${esc(intro)}</p>
-<p style="margin:0 0 6px;font-weight:bold">What happens next</p>
-<ol style="margin:0 0 16px;padding-left:20px">${steps.map((x) => `<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>
-<p style="margin:0 0 20px">Need to talk sooner? <a href="tel:+916200954509" style="color:#1a56db">Call +91 6200954509</a>, <a href="https://wa.me/916200954509" style="color:#1a56db">send a WhatsApp</a>, or just reply to this email.</p>
-<p style="margin:0">Saurav Kumar<br>Growfiiy &middot; <a href="https://growfiiy.com" style="color:#1a56db">growfiiy.com</a></p>
+  const subject = audit ? 'Your free website audit request | Growfiiy'
+    : `Thank you for your enquiry${svc ? ' about ' + svc : ''} | Growfiiy`;
+  const paras = audit
+    ? ['Thank you for requesting a free website audit from Growfiiy. We have received your details.',
+       'Our team will review your website for speed, mobile experience, SEO and tracking, and share a written summary of the improvements we recommend. There is no cost and no obligation.']
+    : [`Thank you for contacting Growfiiy${svc ? ' about ' + svc : ''}. We have received your enquiry, and a member of our team will be in touch with you.`,
+       'If your project is a good fit, we will send you a written proposal covering the scope, timeline and investment. No work begins until you have reviewed and approved it.'];
+  const outro = 'If you would like to add anything to your enquiry, simply reply to this email.';
+  const contact = { phone: '+91 6200954509', tel: '+916200954509', wa: 'https://wa.me/916200954509', mail: 'info@growfiiy.com', web: 'https://growfiiy.com' };
+  const text = [greet, '', ...paras.flatMap((p) => [p, '']), outro, '', 'Kind regards,', '', 'Saurav Kumar', 'Founder, Growfiiy',
+    `Phone / WhatsApp: ${contact.phone}`, `Email: ${contact.mail}`, contact.web, '', '---',
+    'You received this email because your address was submitted through a form on growfiiy.com.'].join('\n');
+  const P = 'margin:0 0 16px;font-size:15px;line-height:1.65;color:#2B3138';
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#F4F4F2;font-family:Helvetica,Arial,sans-serif;color:#101418">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F2"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E6E6E2;border-radius:12px;overflow:hidden">
+<tr><td style="padding:28px 40px 22px;border-bottom:1px solid #EEEEEA"><a href="${contact.web}" style="text-decoration:none"><img src="https://growfiiy.com/assets/img/logo.png" width="104" alt="Growfiiy" style="display:block;border:0;height:auto"></a></td></tr>
+<tr><td style="padding:32px 40px 8px">
+<p style="${P}">${esc(greet)}</p>
+${paras.map((p) => `<p style="${P}">${esc(p)}</p>`).join('\n')}
+<p style="${P}">${esc(outro)}</p>
+<p style="margin:28px 0 4px;font-size:15px;line-height:1.6;color:#2B3138">Kind regards,</p>
+<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#101418"><strong>Saurav Kumar</strong><br><span style="color:#5B6168">Founder, Growfiiy</span></p>
 </td></tr>
-<tr><td style="font-size:12px;color:#6b7280;padding-top:22px;line-height:1.5">You are getting this email because this address was entered in a form on growfiiy.com. If that wasn't you, you can ignore it.</td></tr>
-</table></td></tr></table></body></html>`;
+<tr><td style="padding:20px 40px 26px;background:#FAFAF8;border-top:1px solid #EEEEEA;font-size:13px;line-height:1.7;color:#5B6168">
+<a href="tel:${contact.tel}" style="color:#101418;text-decoration:none">${contact.phone}</a> &nbsp;&middot;&nbsp;
+<a href="${contact.wa}" style="color:#101418;text-decoration:none">WhatsApp</a> &nbsp;&middot;&nbsp;
+<a href="mailto:${contact.mail}" style="color:#101418;text-decoration:none">${contact.mail}</a> &nbsp;&middot;&nbsp;
+<a href="${contact.web}" style="color:#101418;text-decoration:none">growfiiy.com</a><br>
+Website development &middot; SEO &middot; App development</td></tr>
+</table>
+<p style="max-width:600px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#8A8F95;text-align:center">You received this email because your address was submitted through a form on growfiiy.com. If this wasn't you, please ignore this message.</p>
+</td></tr></table></body></html>`;
   return { subject, text, html };
 }
 async function sendAutoReply(env, lead, kind) {
