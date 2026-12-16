@@ -148,7 +148,7 @@ def header(active=''):
     </nav>
     <div class="nav-right">
       <a class="nav-phone" href="tel:{PHONE_TEL}">{stroke('call')}{PHONE}</a>
-      <a class="btn btn-primary" href="/contact">Get a free audit</a>
+      <a class="btn btn-primary" href="/contact#f-contact">Get a free audit</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
     </div>
   </div>
@@ -156,7 +156,7 @@ def header(active=''):
 <div class="mobile-menu" id="mobile-menu">
     {mob}
     <p class="mh">Company</p><ul><li><a href="/services">All services</a></li><li><a href="/about">About</a></li><li><a href="/locations">Locations</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul>
-    <a class="btn btn-primary" href="/contact">Get a free audit</a>
+    <a class="btn btn-primary" href="/contact#f-contact">Get a free audit</a>
     <a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a>
   </div>
 '''
@@ -364,7 +364,7 @@ def build_home():
       <span class="eyebrow">Websites, apps, SEO and Google Ads</span>
       <h1>Web development and SEO company in India</h1>
       <p class="lead">Growfiiy builds websites, landing pages, web apps and mobile apps, then grows them with SEO and Google Ads. Every site launches with GA4, Tag Manager and Search Console set up.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="#free-audit" data-audit-jump>Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="/contact#f-contact">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
       <ul class="hero-facts"><li>{CHECK}Founded in {FOUNDED}</li><li>{CHECK}10 services</li><li>{CHECK}Clients across India and abroad</li></ul>
     </div>
     {audit_card()}
@@ -432,7 +432,7 @@ def build_services_hub():
   <span class="eyebrow">Services</span>
   <h1>Website, app, SEO and analytics services</h1>
   <p class="lead">Growfiiy offers ten connected services in three groups: we build websites and apps, grow them with SEO and Google Ads, and measure results with GA4, Google Tag Manager and Search Console.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="/contact">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="/contact#f-contact">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
 </div></section>
 {cards}
 {close_band("Help choosing a service","Tell us what you want to achieve and we will suggest where to start.")}
@@ -463,7 +463,7 @@ def build_service(s):
     <span class="eyebrow">{gname} &middot; {E(s['name'])}</span>
     <h1>{E(s['h1'])}</h1>
     <p class="lead">{E(s['lead'])}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="#free-audit" data-audit-jump>Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
+    <div class="btn-row"><a class="btn btn-primary" href="#enquire">Get a free audit</a><a class="btn btn-wa" href="{WA}" target="_blank" rel="noopener">{WA_SVG} Send a WhatsApp</a></div>
   </div>
   {audit_card(s)}
 </div></section>
@@ -568,7 +568,7 @@ def build_locations():
   <span class="eyebrow">Areas we serve</span>
   <h1>Web development and SEO across India and worldwide</h1>
   <p class="lead">Growfiiy works online with businesses in India's tier 1 and tier 2 cities and with clients in the US, UK, UAE, Australia and beyond. Every service, from website development to Google Ads, is delivered the same way wherever you are.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="/contact">Get a free audit</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="/contact#f-contact">Get a free audit</a></div>
 </div></section>
 <section class="section" id="tier-1"><div class="wrap split top">
   <div><span class="eyebrow">Tier 1 cities</span><h2>India's metro cities</h2><p class="lead">Businesses in metros compete with the most advertisers and the strongest websites. We focus on fast sites, precise local SEO and tightly tracked Google Ads.</p></div>
@@ -858,7 +858,7 @@ def lp_header():
     <span class="brand"><img src="/assets/img/logo.png" alt="Growfiiy" width="87" height="34"></span>
     <div class="nav-right">
       <a class="nav-phone" href="tel:{PHONE_TEL}">{stroke('call')}<span>{PHONE}</span></a>
-      <a class="btn btn-primary" href="#free-audit" data-audit-jump>Free audit</a>
+      <a class="btn btn-primary" href="#enquire">Free audit</a>
     </div>
   </div>
 </header>
