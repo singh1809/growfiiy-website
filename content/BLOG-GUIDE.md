@@ -2,7 +2,9 @@
 
 Rules for every new post on growfiiy.com/blog. A post is one JSON file in
 `content/posts/`, named `YYYY-MM-DD-slug.json`. Run `python3 tools/build.py .`
-from the repo root to rebuild the site, sitemap and llms.txt.
+from the repo root to rebuild the site, sitemap and llms.txt. Then run
+`python3 tools/make_og_images.py` to make the post's social share image
+(`assets/img/blog/<slug>.jpg`); posts without one use the site share image.
 
 ## Topic
 

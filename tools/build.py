@@ -86,7 +86,7 @@ def gsc_meta():
     return f'<meta name="google-site-verification" content="{GSC_VERIFY}">\n' if GSC_VERIFY else ''
 
 # ---------------------------------------------------------------- layout
-def head(title, desc, path, schema=None, og_type='website', noindex=False, extra=''):
+def head(title, desc, path, schema=None, og_type='website', noindex=False, extra='', og_image='/assets/img/share.jpg', og_alt='Growfiiy: website development, SEO and app development'):
     canon = SITE + (path if path != '/' else '/')
     sch = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False, separators=(",",":"))}</script>\n' for s in (schema or []))
     robots = '<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'
@@ -107,10 +107,10 @@ def head(title, desc, path, schema=None, og_type='website', noindex=False, extra
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/img/share.jpg">
+<meta property="og:image" content="{SITE}{og_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Growfiiy: website development, SEO and app development">
+<meta property="og:image:alt" content="{E(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -460,6 +460,14 @@ def build_service(s):
     steps = ''.join(f'<li><h3>{E(a)}</h3><p>{E(b)}</p></li>' for a,b in s['steps'])
     tools = ''.join(f'<div class="node">{real(k)}<span>{E(ICONS[k]["title"])}</span></div>' for k in s['tools'])
     rel = ''.join(f'<a class="card" href="{url(r)}"><span class="ic">{svc_icon(SVC[r])}</span><h3>{E(SVC[r]["name"])}</h3><p>{E(SVC[r]["short"])}.</p><span class="more arrow-link">See {E(SVC[r]["name"])}</span></a>' for r in s['related'])
+    # Up to 3 posts that support this service: posts where it is the main service first, then newest first.
+    guides = [q for q in POSTS if s['slug'] in q.get('services', [])]
+    guides.sort(key=lambda q: q['date'] + q.get('time', ''), reverse=True)
+    guides = sorted(guides, key=lambda q: q['services'].index(s['slug']))[:3]
+    guide_cards = ''.join(f'<a class="card post-card" href="/blog/{q["slug"]}"><span class="meta">{E(q["tag"])} &middot; {q["read"]}</span><h3>{E(q["title"])}</h3><p>{E(q["desc"])}</p><span class="more arrow-link">Read the guide</span></a>' for q in guides)
+    guides_sec = (f'''<div class="head"><div><span class="eyebrow">Guides</span><h2>Guides on {E(NOUN[s['slug']])}</h2></div><p>Written by the Growfiiy team from the problems we fix for clients.</p></div>
+  <div class="cards" style="margin-bottom:72px">{guide_cards}</div>
+  ''') if guides else ''
     timeline = s['timeline'] or 'The timeline depends on your scope and is confirmed in writing in your proposal before work starts.'
     body = f'''{header('services')}
 <main id="main">
@@ -504,7 +512,7 @@ def build_service(s):
   {faq_html(s['faqs'])}
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Related</span><h2>Services that work well with this one</h2></div></div>
+  {guides_sec}<div class="head"><div><span class="eyebrow">Related</span><h2>Services that work well with this one</h2></div></div>
   <div class="cards">{rel}</div>
 </div></section>
 {enquire_section(s['slug'], f"Get a quote for {E(NOUN[s['slug']])}")}
@@ -667,6 +675,11 @@ def nice_date(iso):
     d = _dt.date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%B %Y')}"
 
+def post_image(p):
+    """Per-post share image (assets/img/blog/<slug>.jpg) when it exists, else the site share image."""
+    rel = f'/assets/img/blog/{p["slug"]}.jpg'
+    return rel if os.path.exists(os.path.join(ROOT, rel.lstrip('/'))) else '/assets/img/share.jpg'
+
 def build_post(p):
     path = f'/blog/{p["slug"]}'
     items = [("Home","/"),("Blog","/blog"),(p['title'],None)]
@@ -712,14 +725,14 @@ def build_post(p):
 </main>
 '''
     art = {"@context":"https://schema.org","@type":"BlogPosting","headline":p['title'],"description":p['desc'],"datePublished":p['date'],"dateModified":p.get('updated', p['date']),
-           "author":{"@type":"Organization","@id":ORG_ID,"name":"Growfiiy"},"publisher":{"@id":ORG_ID},"mainEntityOfPage":SITE+path,"image":SITE+"/assets/img/share.jpg","inLanguage":"en-IN",
+           "author":{"@type":"Organization","@id":ORG_ID,"name":"Growfiiy"},"publisher":{"@id":ORG_ID},"mainEntityOfPage":SITE+path,"image":SITE+post_image(p),"inLanguage":"en-IN",
            "about":[{"@type":"Service","name":s['name'],"url":SITE+url(s['slug'])} for s in svc]}
     if p.get('sources'): art["citation"] = [s['url'] for s in p['sources']]
     sch = [{"@context":"https://schema.org","@type":"Organization","@id":ORG_ID,"name":"Growfiiy","url":SITE+"/","logo":SITE+"/assets/img/icon-512.png"}, art, crumb_schema(items)]
     if p.get('howto'):
         sch.append({"@context":"https://schema.org","@type":"HowTo","name":p['title'],"step":[{"@type":"HowToStep","position":i+1,"name":s['name'],"text":_re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', s['text'])} for i,s in enumerate(p['howto'])]})
     t = p['seo_title'] + ' | Growfiiy' if len(p['seo_title']) <= 48 else p['seo_title']
-    write(f'blog/{p["slug"]}.html', head(t, p['desc'], path, sch, og_type='article') + body + footer())
+    write(f'blog/{p["slug"]}.html', head(t, p['desc'], path, sch, og_type='article', og_image=post_image(p), og_alt=p['title']) + body + footer())
     PAGES.append((path,'0.6',p.get('updated', p['date'])))
 
 # ---------------------------------------------------------------- PRIVACY, 404
