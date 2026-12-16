@@ -302,19 +302,6 @@ def audit_card(s=None):
       <div class="radar" aria-hidden="true"><div class="orbit">{orbit}</div><div class="sweep"></div><p class="radar-url"><b data-audit-url>yourbrand.in</b><i class="caret"></i></p></div>
       <div><p class="audit-what">What we check</p><ul class="audit-list">{rows}</ul></div>
     </div>
-    <input type="hidden" name="access_key" value="{ACCESS_KEY}">
-    <input type="hidden" name="subject" value="Free audit request from growfiiy.com">
-    <input type="hidden" name="from_name" value="Growfiiy website">
-    <input type="hidden" name="service" value="{E(svc)}">
-    <input type="hidden" name="page" value="">
-    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="audit-fields">
-      <div class="field"><label for="audit-site">Your website</label><input id="audit-site" name="website" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbrand.in" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="audit-phone">WhatsApp number</label><input id="audit-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required><span class="err" aria-live="polite"></span></div>
-    </div>
-    <button class="btn btn-yellow audit-btn" type="submit">Get my free audit {ARROW}</button>
-    <div class="status" role="status" aria-live="polite"></div>
-    <p class="audit-fine">{stroke('lock')}<span>Free, no obligation. We use your number only to send this audit. <a href="/privacy-policy">Privacy policy</a></span></p>
   </form>
   {PAUSE}
 </div>'''

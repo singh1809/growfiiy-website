@@ -249,9 +249,11 @@
       light(valid(d) ? rows.length : Math.min(rows.length - 1, Math.ceil(d.length / 3)));
       card.classList.toggle('ready', valid(d) && phone.value.replace(/\D/g, '').length >= 10);
     }
-    site.addEventListener('input', update);
-    phone.addEventListener('input', update);
-    card.querySelector('form').addEventListener('lead:sent', function () { update(); card.classList.remove('ready'); });
+    if (site && phone) {
+      site.addEventListener('input', update);
+      phone.addEventListener('input', update);
+      card.querySelector('form').addEventListener('lead:sent', function () { update(); card.classList.remove('ready'); });
+    }
 
     if (reduce) { out.textContent = demo; light(rows.length); return; }
     /* demo loop: type 12 letters, light 5 rows, hold, clear, repeat */
