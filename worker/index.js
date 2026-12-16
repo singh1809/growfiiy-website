@@ -105,7 +105,7 @@ function autoReplyContent(lead, kind) {
        'If your project is a good fit, we will send you a written proposal covering the scope, timeline and investment. No work begins until you have reviewed and approved it.'];
   const outro = 'If you would like to add anything to your enquiry, simply reply to this email.';
   const contact = { phone: '+91 6200954509', tel: '+916200954509', wa: 'https://wa.me/916200954509', mail: 'info@growfiiy.com', web: 'https://growfiiy.com' };
-  const text = [greet, '', ...paras.flatMap((p) => [p, '']), outro, '', 'Kind regards,', '', 'Saurav Kumar', 'Founder, Growfiiy',
+  const text = [greet, '', ...paras.flatMap((p) => [p, '']), outro, '', 'Kind regards,', '', 'Team Growfiiy',
     `Phone / WhatsApp: ${contact.phone}`, `Email: ${contact.mail}`, contact.web, '', '---',
     'You received this email because your address was submitted through a form on growfiiy.com.'].join('\n');
   const P = 'margin:0 0 16px;font-size:15px;line-height:1.65;color:#2B3138';
@@ -113,13 +113,14 @@ function autoReplyContent(lead, kind) {
 <body style="margin:0;padding:0;background:#F4F4F2;font-family:Helvetica,Arial,sans-serif;color:#101418">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F4F4F2"><tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border:1px solid #E6E6E2;border-radius:12px;overflow:hidden">
-<tr><td style="padding:28px 40px 22px;border-bottom:1px solid #EEEEEA"><a href="${contact.web}" style="text-decoration:none"><img src="https://growfiiy.com/assets/img/logo.png" width="104" alt="Growfiiy" style="display:block;border:0;height:auto"></a></td></tr>
+<tr><td style="padding:28px 40px 22px;border-bottom:1px solid #EEEEEA"><a href="${contact.web}" style="text-decoration:none"><img src="https://growfiiy.com/assets/img/logo.png" width="140" height="55" alt="Growfiiy" style="display:block;border:0;width:140px;height:55px;font-size:22px;font-weight:bold;color:#101418"></a></td></tr>
 <tr><td style="padding:32px 40px 8px">
 <p style="${P}">${esc(greet)}</p>
 ${paras.map((p) => `<p style="${P}">${esc(p)}</p>`).join('\n')}
 <p style="${P}">${esc(outro)}</p>
 <p style="margin:28px 0 4px;font-size:15px;line-height:1.6;color:#2B3138">Kind regards,</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:1.5;color:#101418"><strong>Saurav Kumar</strong><br><span style="color:#5B6168">Founder, Growfiiy</span></p>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.5;color:#101418"><strong>Team Growfiiy</strong></p>
+<p style="margin:0 0 24px"><img src="https://growfiiy.com/assets/img/logo.png" width="92" height="36" alt="Growfiiy" style="display:block;border:0;width:92px;height:36px"></p>
 </td></tr>
 <tr><td style="padding:20px 40px 26px;background:#FAFAF8;border-top:1px solid #EEEEEA;font-size:13px;line-height:1.7;color:#5B6168">
 <a href="tel:${contact.tel}" style="color:#101418;text-decoration:none">${contact.phone}</a> &nbsp;&middot;&nbsp;
