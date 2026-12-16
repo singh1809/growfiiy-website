@@ -13,6 +13,7 @@ UPDATED = "2026-12-13"
 ASSET_V = "20261216a"
 GTM_ID = "GTM-TQMRKVSM"          # e.g. "GTM-ABC1234": set this to switch Tag Manager on for every page
 GTM_ID_ADS = "GTM-5MJRVNPC"      # second container created by Google Ads signup (Dec 2026); set to "" to remove
+CLARITY_ID = "ztlp2kqi6r"        # Microsoft Clarity project (Dec 2026); set to "" to remove
 GSC_VERIFY = "Q0pUHkeCNHtzM2xPjrT3PjGMXBNdUgScnH5F4fcLS4s"      # Search Console HTML-tag token, only if not verifying by DNS
 
 GROUPS = [
