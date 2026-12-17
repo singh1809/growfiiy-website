@@ -160,6 +160,16 @@
   "priority": "0.6"
  },
  {
+  "path": "/blog/shopify-app-ip-allowlist-deadline",
+  "file": "blog/shopify-app-ip-allowlist-deadline.html",
+  "kind": "Blog post",
+  "title": "Shopify App IP Allowlist Deadline Explained | Growfiiy",
+  "desc": "Shopify will uninstall public apps without an IP allowlist on 15 January 2027. Here is how to check each app on your store and what to do if one is Missing.",
+  "h1": "Shopify will remove some apps from stores on 15 January 2027",
+  "lastmod": "2026-12-17",
+  "priority": "0.6"
+ },
+ {
   "path": "/blog/google-ads-featured-actions-landing-page",
   "file": "blog/google-ads-featured-actions-landing-page.html",
   "kind": "Blog post",

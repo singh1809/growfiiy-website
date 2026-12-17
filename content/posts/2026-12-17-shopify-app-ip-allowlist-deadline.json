@@ -1,0 +1,118 @@
+{
+  "slug": "shopify-app-ip-allowlist-deadline",
+  "title": "Shopify will remove some apps from stores on 15 January 2027",
+  "seo_title": "Shopify App IP Allowlist Deadline Explained",
+  "desc": "Shopify will uninstall public apps without an IP allowlist on 15 January 2027. Here is how to check each app on your store and what to do if one is Missing.",
+  "date": "2026-12-17",
+  "updated": "2026-12-17",
+  "time": "09:50",
+  "read": "5 min read",
+  "tag": "Shopify",
+  "answer": "From 15 December 2026, Shopify shows merchants a notice when an installed public app does not enforce an IP allowlist. On 15 January 2027 Shopify revokes that app's access and uninstalls it from every store. Open Settings, then Apps, check the Security section of each app, and ask developers of any app marked Missing to fix it.",
+  "howto": [
+    {
+      "name": "Open your installed apps",
+      "text": "In the Shopify admin, go to Settings, then Apps, and stay on the Installed tab."
+    },
+    {
+      "name": "Check the Security section",
+      "text": "Click each app name to open its about page and look at the Security checks. Note any app where enforced IP restrictions show as Missing."
+    },
+    {
+      "name": "Contact the developer",
+      "text": "Ask the developer of each app marked Missing whether they will turn on IP allowlist enforcement before 15 January 2027."
+    },
+    {
+      "name": "Plan a replacement",
+      "text": "For any app with no clear answer, choose a replacement, export the data you need and test the change on your store before the deadline."
+    }
+  ],
+  "sections": [
+    {
+      "h": "What Shopify changed for apps this winter",
+      "p": [
+        "Shopify is tightening security for every app that reads or changes data in your store. The rule that matters most for store owners is the **IP allowlist**. An app connects to your store with an access key. An IP allowlist is a list of server addresses where that key is allowed to work. According to Shopify's IP allowlist documentation, a stolen key cannot then be used from anywhere else, because Shopify rejects requests that come from outside the list.",
+        "Shopify has made this list compulsory for public apps, which are the apps you install from the Shopify App Store. The [Shopify developer changelog](https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled) sets out the dates:"
+      ],
+      "ul": [
+        "**20 November 2026.** Public apps that do not enforce an allowlist were delisted from the App Store and blocked from new installs.",
+        "**15 December 2026.** Merchants who still have such an app installed see a notice that it will be removed from their store in 30 days.",
+        "**15 January 2027.** Shopify revokes the app's API access, uninstalls it from all merchant stores and removes it from the App Store permanently.",
+        "**Until 14 January 2027, 11:59 PM ET.** If the developer turns enforcement on in this window, the app stays installed and the notice disappears from your admin."
+      ]
+    },
+    {
+      "h": "Why this is a store owner's problem",
+      "p": [
+        "The fix sits with the app developer, but the risk sits with you. If an app that runs your reviews, product filters, shipping rates, invoices, WhatsApp alerts or subscriptions is uninstalled in the middle of January, the feature it provides stops working on your store. Shopify's help page on [uninstalling apps](https://help.shopify.com/en/manual/apps/uninstalling-apps) also warns that some apps add code to your theme that is not removed automatically, that some app data cannot be recovered, and that automations depending on the app stop.",
+        "So the job for you is simple to describe: find out, app by app, whether each developer has made the change, and have a plan for any app whose developer has not."
+      ]
+    },
+    {
+      "h": "How to check every app on your store",
+      "p": [
+        "Shopify now shows security status for each app inside your admin. Its help page on [managing apps](https://help.shopify.com/en/manual/apps/managing-apps) says the about page of an app lists security checks, such as enforced IP restrictions and expiring access tokens, each marked with a status like Configured or Missing. Here is the order we follow when we audit a client store:"
+      ],
+      "ol": [
+        "Go to Settings, then Apps, and open the Installed tab.",
+        "Click each app name to open its about page.",
+        "Look at the Security section. Write down every app where enforced IP restrictions show as Missing, and any app with a removal notice in your admin.",
+        "Next to each name, note what the app does on your store and which pages or features depend on it.",
+        "Check Sales channels too, because some integrations appear there instead of under Apps."
+      ]
+    },
+    {
+      "h": "What to do when an app is marked Missing",
+      "p": [
+        "Contact the developer through the support link on the app's about page or App Store listing, and ask a direct question: will IP allowlist enforcement be on before 15 January 2027? A reply with a date is a good sign. Silence, or a vague answer, means you should plan a replacement now rather than in the second week of January.",
+        "If you decide to replace an app, Shopify's uninstall guidance gives a sensible checklist:"
+      ],
+      "ul": [
+        "Export any data you need first, because some app data cannot be restored after uninstalling.",
+        "Ask the developer how to remove any code the app added to your theme.",
+        "Cancel any charges billed outside Shopify separately. Uninstalling a paid app stops future recurring Shopify charges, but you may still be billed for the current cycle.",
+        "Install and test the replacement before removing the old app, so customers do not see a gap."
+      ]
+    },
+    {
+      "h": "Custom apps built by a freelancer or agency",
+      "p": [
+        "Some stores also run a custom app, built privately by a freelancer or agency for one store, for example to connect a courier, an ERP or an invoicing tool. Shopify has a separate rule for these. Its IP allowlist documentation says custom apps created after 20 November 2026 need an allowlist before they can be installed on a store outside the developer's own organisation, and from 1 January 2027 this applies to every such app, including ones already installed. Apps used only inside your own organisation do not need one, though Shopify strongly recommends it.",
+        "Shopify also now lets a developer transfer a custom app to the merchant's organisation. Shopify's guide on transferring custom apps says the app keeps its installs, access tokens and data, your organisation owns and manages it afterwards, and the original developer can no longer open it. Only the owner of your organisation can accept the transfer, and a request expires after seven days. If your project with the developer has ended, ask whether a transfer makes sense, so you control who has access to your store."
+      ]
+    },
+    {
+      "h": "Protecting sales and tracking during the change",
+      "p": [
+        "Any app change can quietly break something else. After replacing or updating an app, place a test order, check the product and cart pages on a phone, and confirm that order emails still go out. If an app sends purchase events to Google Analytics or Google Ads, check that conversions still arrive. Our guide on [GA4 and Google Tag Manager](/blog/ga4-vs-google-tag-manager) explains how those two tools record sales and enquiries.",
+        "If you want a second pair of eyes, our [Shopify store development](/services/shopify-development) team can audit your installed apps, replace ones that will not meet the deadline and clean leftover theme code. If your store depends on a custom integration, our [web application development](/services/web-application-development) service can build or update it with an IP allowlist and expiring tokens set up from the start."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Public apps without an IP allowlist will be uninstalled, Shopify developer changelog",
+      "url": "https://shopify.dev/changelog/public-apps-without-an-ip-allowlist-will-be-uninstalled"
+    },
+    {
+      "title": "Restrict API access with an IP allowlist, Shopify developer docs",
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/ip-allowlist"
+    },
+    {
+      "title": "Transfer custom apps to clients, Shopify developer docs",
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/transfer-custom-apps"
+    },
+    {
+      "title": "Managing apps, Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/apps/managing-apps"
+    },
+    {
+      "title": "Uninstalling apps, Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/apps/uninstalling-apps"
+    }
+  ],
+  "services": [
+    "shopify-development",
+    "web-application-development"
+  ]
+}
